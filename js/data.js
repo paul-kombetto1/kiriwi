@@ -1,9 +1,9 @@
 /* Systèmes construits par Kiziwa.
    Ordre : des plus complets aux plus simples.
-   status : prod = en production · real = réalisé · demo = démonstration · prime = primé · wip = en cours
+   status : prod = en production · real = réalisé · prime = primé (mention ajoutée)
    metric.kind : réel · estimé · objectif (toujours affiché, pour rester honnête) */
 window.KZ_STATUS = {
-  prod: 'En production', real: 'Réalisé', demo: 'Démonstration', prime: 'Primé', wip: 'En cours'
+  prod: 'En production', real: 'Réalisé', prime: 'Primé'
 };
 window.KZ_CATS = {
   ventes: 'Prospects & ventes',
@@ -339,10 +339,10 @@ window.KZ_PROJECTS = [
 ];
 
 /* Votre métier : trois flux types par métier, présentés dans l'explorateur de l'accueil.
-   proof = réalisation de l'équipe qui s'en approche (ouvre sa fiche). */
+   proof = système construit par l'équipe qui s'en approche (ouvre sa fiche). */
 window.KZ_METIERS = [
   {
-    id: 'recrutement', label: 'Cabinet de recrutement',
+    id: 'recrutement', label: 'Recrutement',
     flows: [
       {
         offer: 'AdminFlow', name: 'Le tri des candidatures',
@@ -371,7 +371,7 @@ window.KZ_METIERS = [
     ]
   },
   {
-    id: 'formation', label: 'Organisme de formation',
+    id: 'formation', label: 'Formation',
     flows: [
       {
         offer: 'AdminFlow', name: 'Évaluations et certificats',
@@ -400,7 +400,7 @@ window.KZ_METIERS = [
     ]
   },
   {
-    id: 'conseil', label: 'Cabinet de conseil',
+    id: 'cabinets', label: 'Conseil, juridique et comptable',
     flows: [
       {
         offer: 'LeadFlow', name: 'Les nouveaux prospects',
@@ -408,23 +408,110 @@ window.KZ_METIERS = [
         chain: ['Formulaire', '*Qualification', 'CRM', 'Réponse', 'Rendez-vous'],
         before: 'Les demandes arrivent par trois canaux et on y répond quand on peut.',
         after: 'Tout arrive au même endroit, chaque prospect reçoit une réponse adaptée et le bon associé est prévenu.',
-        proof: 'agent-commercial-whatsapp'
-      },
-      {
-        offer: 'LeadFlow', name: 'Les relances du matin',
-        title: 'Chaque matin, la liste des prospects à relancer, messages rédigés.',
-        chain: ['Chaque matin', 'CRM', '*Analyse IA', 'Messages', 'Relances'],
-        before: 'Les relances dépendent de la mémoire de chacun, et des opportunités refroidissent.',
-        after: 'L’IA relit chaque historique, dit qui relancer et prépare le message. Vous validez.',
         proof: 'relances-make-claude'
       },
       {
-        offer: 'AdminFlow', name: 'Factures et échéances',
-        title: 'Factures lues, vérifiées et classées, échéances rappelées.',
-        chain: ['Pièce reçue', '*Extraction IA', 'Contrôle', 'Comptabilité', 'Échéances'],
-        before: 'Les factures s’accumulent dans la boîte mail et se ressaisissent en fin de mois.',
-        after: 'Chaque pièce est lue, ses montants extraits et contrôlés, puis transmise. Les échéances sont rappelées.',
+        offer: 'ClientFlow', name: 'La collecte des pièces',
+        title: 'Les pièces de vos clients arrivent complètes, sans relance de votre part.',
+        chain: ['Échéance', 'Liste des pièces', 'Dépôt client', '*Contrôle IA', 'Dossier complet'],
+        before: 'Chaque mois, on réclame les mêmes justificatifs par e-mail, puis on vérifie ce qui manque.',
+        after: 'Chaque client reçoit sa liste, dépose ses pièces, et l’IA signale ce qui manque avant que vous n’ouvriez le dossier.',
         proof: 'tri-emails'
+      },
+      {
+        offer: 'Kiziwa Agents', name: 'Un agent sur vos dossiers',
+        title: 'Vos équipes interrogent vos dossiers et vos modèles, sans que rien ne sorte.',
+        chain: ['Question', 'Vos documents', '*Agent privé', 'Réponse sourcée'],
+        before: 'Retrouver une clause, un précédent ou une procédure prend une demi-heure de recherche.',
+        after: 'L’agent répond en citant vos propres documents. Il est hébergé chez vous ou dans la région de votre choix.',
+        proof: 'base-connaissances-rag'
+      }
+    ]
+  },
+  {
+    id: 'immobilier', label: 'Immobilier',
+    flows: [
+      {
+        offer: 'LeadFlow', name: 'Acheteurs et locataires',
+        title: 'Chaque contact qualifié en conversation, puis les bons biens envoyés.',
+        chain: ['WhatsApp', '*Qualification', 'Matching', 'Fiches biens', 'Visite'],
+        before: 'Les messages arrivent le soir et le week-end, et l’on rappelle quand l’agence rouvre.',
+        after: 'Budget, zone et type de bien sont recueillis en direct, et le prospect reçoit les biens qui lui correspondent.',
+        proof: 'qualification-immobilier'
+      },
+      {
+        offer: 'AdminFlow', name: 'Les dossiers de location',
+        title: 'Des dossiers de candidature complets et vérifiés, prêts à présenter.',
+        chain: ['Candidature', 'Pièces', '*Contrôle IA', 'Dossier', 'Propriétaire'],
+        before: 'Les pièces arrivent dans le désordre et chaque dossier se vérifie ligne par ligne.',
+        after: 'Le candidat dépose ses pièces, l’IA vérifie qu’elles sont complètes et le dossier part au propriétaire.',
+        proof: null
+      },
+      {
+        offer: 'SupportFlow', name: 'Les demandes des locataires',
+        title: 'Une fuite signalée le soir, un artisan prévenu le matin.',
+        chain: ['Message', '*Tri IA', 'Ticket', 'Artisan', 'Suivi'],
+        before: 'Les demandes d’intervention se perdent entre appels, SMS et e-mails.',
+        after: 'Chaque demande devient un ticket classé par urgence, l’artisan est prévenu et le locataire suit l’avancement.',
+        proof: 'support-slack-linear'
+      }
+    ]
+  },
+  {
+    id: 'sante', label: 'Santé et cliniques',
+    flows: [
+      {
+        offer: 'SupportFlow', name: 'Les rendez-vous',
+        title: 'Les patients réservent sur WhatsApp, les rappels partent seuls.',
+        chain: ['WhatsApp', '*Assistant', 'Agenda', 'Rappel', 'Présence'],
+        before: 'Le secrétariat passe ses journées au téléphone et les rendez-vous manqués laissent des trous.',
+        after: 'Le patient choisit son créneau dans la conversation et reçoit un rappel la veille.',
+        proof: 'assistant-clinique'
+      },
+      {
+        offer: 'ClientFlow', name: 'Le suivi après consultation',
+        title: 'Après chaque visite, les consignes et le suivi partent au bon moment.',
+        chain: ['Consultation', 'Consignes', 'Questionnaire', 'Alerte', 'Rappel'],
+        before: 'Les consignes se donnent à l’oral et les patients reviennent rarement au bon moment.',
+        after: 'Le patient reçoit ses consignes, un questionnaire de suivi, et l’équipe est alertée si une réponse l’exige.',
+        proof: null
+      },
+      {
+        offer: 'Kiziwa Agents', name: 'Un assistant sur vos protocoles',
+        title: 'Vos protocoles interrogés en langage courant, sur vos serveurs.',
+        chain: ['Question', 'Protocoles', '*Agent privé', 'Réponse sourcée'],
+        before: 'Retrouver le bon protocole ou la bonne procédure interne demande de fouiller plusieurs dossiers.',
+        after: 'L’agent répond en citant vos documents. Les données de santé ne quittent pas votre infrastructure.',
+        proof: 'base-connaissances-rag'
+      }
+    ]
+  },
+  {
+    id: 'commerce', label: 'Commerce et e-commerce',
+    flows: [
+      {
+        offer: 'OrderFlow', name: 'Commandes et livraisons',
+        title: 'Une commande passée, le stock vérifié, le client informé à chaque étape.',
+        chain: ['Commande', 'Stock', 'Confirmation', 'Livraison', 'Facture'],
+        before: 'Les commandes se recopient d’un outil à l’autre et le client demande où en est son colis.',
+        after: 'Le stock est vérifié, la confirmation part, le suivi de livraison est envoyé et la facture se crée seule.',
+        proof: null
+      },
+      {
+        offer: 'SupportFlow', name: 'Les questions des clients',
+        title: 'Chaque question produit reçoit sa réponse, de jour comme de nuit.',
+        chain: ['WhatsApp', 'Audio · photo', '*Agent IA', 'Catalogue', 'Réponse'],
+        before: 'Les mêmes questions arrivent cent fois par jour, et les ventes du soir attendent le lendemain.',
+        after: 'L’agent comprend le texte, l’audio ou la photo, trouve le produit et propose la suite, lien de paiement compris.',
+        proof: 'agent-commercial-whatsapp'
+      },
+      {
+        offer: 'LeadFlow', name: 'Les paniers abandonnés',
+        title: 'Un panier laissé en route, une relance personnalisée au bon moment.',
+        chain: ['Panier', 'Délai', '*Message IA', 'Relance', 'Vente'],
+        before: 'Les paniers abandonnés restent abandonnés : personne n’a le temps de les relancer.',
+        after: 'Chaque panier déclenche un message adapté à ce que le client regardait, au bon moment et sur le bon canal.',
+        proof: 'qualification-make'
       }
     ]
   }

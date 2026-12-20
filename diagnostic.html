@@ -7,11 +7,12 @@
 <meta name="description" content="Réservez votre diagnostic gratuit de 30 minutes avec Kiziwa : vous repartez avec les tâches à automatiser en priorité et la bonne voie, automatisation ou agent IA sur mesure.">
 <meta name="theme-color" content="#090B14">
 <link rel="canonical" href="https://paul-kombetto1.github.io/kiziwa/diagnostic.html">
+<link rel="alternate" hreflang="en" href="https://paul-kombetto1.github.io/kiziwa/en/diagnostic.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Kiziwa">
 <meta property="og:title" content="Kiziwa — Parlons de vos processus. Diagnostic gratuit de 30 minutes.">
-<meta property="og:description" content="Deux minutes de questions, trente minutes d'échange, et un plan clair pour automatiser ce qui vous ralentit.">
+<meta property="og:description" content="Une minute pour réserver, trente minutes d'échange, et un plan clair pour automatiser ce qui vous ralentit.">
 <meta property="og:url" content="https://paul-kombetto1.github.io/kiziwa/diagnostic.html">
 <meta property="og:image" content="https://paul-kombetto1.github.io/kiziwa/assets/img/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -24,13 +25,13 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="dg">
-<a class="skip" href="#chat">Aller au formulaire</a>
+<a class="skip" href="#dgForm">Aller au formulaire</a>
 <div class="progress" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap">
     <a class="brand" href="index.html" aria-label="Kiziwa, accueil"><img src="assets/img/logo-dark.webp" alt="Kiziwa" width="760" height="200"></a>
-    <a class="btn btn-g dg-back" href="index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Retour au site</a>
+    <span class="nav-r"><a class="lang" href="en/diagnostic.html" hreflang="en" lang="en" aria-label="English version">EN</a><a class="btn btn-g dg-back" href="index.html"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg>Retour au site</a></span>
   </div>
 </header>
 
@@ -42,16 +43,34 @@
     <div class="dg-intro">
       <span class="ov rv">Diagnostic gratuit · 30 minutes</span>
       <h1 class="display split">Parlons de vos <em>processus.</em></h1>
-      <p class="lead rv d2">Quelques questions, deux minutes, et nous préparons votre diagnostic. Vous repartez avec un plan clair, que vous travailliez avec nous ou non.</p>
+      <p class="lead rv d2">Six champs, une minute, et nous préparons votre diagnostic. Vous repartez avec un plan clair, que vous travailliez avec nous ou non.</p>
     </div>
-    <div class="chat rv d2" id="chat" aria-label="Demande de diagnostic">
-      <div class="chat-top">
-        <div class="who"><span class="av"><img src="assets/img/sym.webp" alt="" width="960" height="659"></span><div><b>Kiziwa</b><span><i></i>Répond en direct</span></div></div>
-        <div class="chat-prog"><span id="cStep">1 / 9</span><div><i id="cBar"></i></div></div>
+    <form class="dg-form rv d2" id="dgForm" novalidate aria-label="Demande de diagnostic">
+      <div class="dgf-top"><b>Votre demande de diagnostic</b><span>6 champs · 1 minute</span></div>
+      <div class="dgf-grid">
+        <label class="f" data-f="nom"><span>Nom et prénom</span><input name="nom" autocomplete="name" placeholder="Claire Martin" required><small class="err" aria-live="polite"></small></label>
+        <label class="f" data-f="email"><span>E-mail professionnel</span><input type="email" name="email" autocomplete="email" inputmode="email" placeholder="vous@entreprise.com" required><small class="err" aria-live="polite"></small></label>
+        <label class="f" data-f="entreprise"><span>Entreprise</span><input name="entreprise" autocomplete="organization" placeholder="Nom de votre entreprise" required><small class="err" aria-live="polite"></small></label>
+        <label class="f" data-f="pays"><span>Pays</span><select name="pays" required></select><small class="err" aria-live="polite"></small></label>
+        <fieldset class="f full" data-f="voie"><legend>Ce qui vous amène</legend>
+          <div class="seg">
+            <label><input type="radio" name="voie" value="auto"><span>Automatiser un processus</span></label>
+            <label><input type="radio" name="voie" value="agent"><span>Un agent IA sur mesure</span></label>
+            <label><input type="radio" name="voie" value="nsp"><span>Je ne sais pas encore</span></label>
+          </div><small class="err" aria-live="polite"></small></fieldset>
+        <label class="f full" data-f="besoin"><span>Votre besoin, en une phrase <em>facultatif</em></span><textarea name="besoin" rows="3" placeholder="Par exemple : nous répondons aux demandes de devis le lendemain…"></textarea></label>
       </div>
-      <div class="chat-log" id="cLog" aria-live="polite"></div>
-      <div class="chat-in" id="cIn"></div>
-    </div>
+      <button class="btn btn-p dgf-send" type="submit">Réserver mon diagnostic gratuit
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      <p class="dgf-note">Gratuit et sans engagement. Votre messagerie s’ouvre avec la demande déjà rédigée, adressée à contact@kiziwa.com.</p>
+      <div class="dgf-done" hidden tabindex="-1">
+        <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Merci, <span class="dgf-name"></span>.</h3>
+        <p>Votre messagerie vient de s’ouvrir avec votre demande : il ne reste qu’à appuyer sur « Envoyer ». Nous vous répondons sous 24 h ouvrées avec des créneaux sur votre fuseau horaire.</p>
+        <div class="dgf-acts"><button type="button" class="btn btn-g dgf-copy">Copier ma demande</button><button type="button" class="dgf-edit">Modifier ma demande</button></div>
+        <p class="dgf-note">Votre messagerie ne s’est pas ouverte ? Copiez la demande et écrivez-nous à contact@kiziwa.com.</p>
+      </div>
+    </form>
     <div class="dg-side">
       <ul class="dg-reass rv d3">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Gratuit et sans engagement</li>
@@ -75,7 +94,7 @@
       <p class="lead rv d2">Pas de présentation commerciale interminable. Nous parlons de votre façon de travailler, et de ce qui vous coûte du temps ou des clients.</p>
     </div>
     <ol class="dg-steps">
-      <li class="rv"><span>01</span><h3>Vous répondez</h3><p>Deux minutes de questions, ici même. Elles nous permettent de préparer l'échange.</p></li>
+      <li class="rv"><span>01</span><h3>Vous remplissez</h3><p>Six champs, une minute, ici même. Ils nous permettent de préparer l'échange.</p></li>
       <li class="rv d1"><span>02</span><h3>Nous vous écrivons</h3><p>Sous 24 h ouvrées, vous recevez des créneaux adaptés à votre fuseau horaire.</p></li>
       <li class="rv d2"><span>03</span><h3>Nous échangeons</h3><p>30 minutes en visio pour comprendre vos processus, vos outils et vos données.</p></li>
       <li class="rv d3"><span>04</span><h3>Vous recevez un résumé</h3><p>Un compte rendu écrit, avec les pistes concrètes que nous avons repérées ensemble.</p></li>
@@ -129,7 +148,7 @@
       <p class="lead rv d2">Dans les deux cas, l'audit vient toujours en premier : il vérifie, chiffres à l'appui, ce qui vous convient.</p>
     </div>
     <div class="dg-two">
-      <a class="rv" href="index.html#offres"><span class="cat-n">01</span><h3>Automatisation de vos processus</h3><p>Vos outils actuels connectés pour que prospects, accueil client et documents se traitent seuls. Un pilote en 30 jours.</p><span class="chips"><span>LeadFlow</span><span>ClientFlow</span><span>AdminFlow</span></span></a>
+      <a class="rv" href="index.html#offres"><span class="cat-n">01</span><h3>Automatisation de vos processus</h3><p>Vos outils actuels connectés pour que prospects, accueil client, documents, service client et commandes se traitent seuls. Un pilote en 30 jours.</p><span class="chips"><span>LeadFlow</span><span>ClientFlow</span><span>AdminFlow</span><span>SupportFlow</span><span>OrderFlow</span></span></a>
       <a class="rv d1" href="index.html#offres"><span class="cat-n">02</span><h3>Agents IA sur mesure</h3><p>Des agents développés pour vous, sur vos données, hébergés où vous le décidez. Le code et l'agent vous appartiennent.</p><span class="chips"><span>Connaissance</span><span>Métier</span><span>Client</span></span></a>
     </div>
   </div>
@@ -171,20 +190,20 @@
     <div class="final-box rv">
       <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
       <span class="ov c">Make work flow.</span>
-      <h2 class="h2">Prêt ? Reprenons la <em>conversation.</em></h2>
-      <p>Deux minutes de questions, et votre diagnostic est en route.</p>
-      <div class="cta-row"><a class="btn btn-w" href="#chat" data-focus-chat>Répondre aux questions</a></div>
+      <h2 class="h2">Prêt ? Parlons de vos <em>processus.</em></h2>
+      <p>Six champs, une minute, et votre diagnostic est en route.</p>
+      <div class="cta-row"><a class="btn btn-w" href="#dgForm" data-focus-form>Remplir le formulaire</a></div>
     </div>
   </div>
 </section>
 </main>
 
-<a class="dg-sticky" href="#chat" data-focus-chat>Commencer mon diagnostic
+<a class="dg-sticky" href="#dgForm" data-focus-form>Réserver mon diagnostic
   <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
 
 <footer class="foot dg-foot">
   <div class="wrap">
-    <div class="foot-bottom"><span>© <span id="year">2026</span> Kiziwa · société en cours de création</span><span class="sig">MAKE WORK FLOW<i>.</i></span></div>
+    <div class="foot-bottom"><span>© <span id="year">2026</span> Kiziwa</span><span class="sig">MAKE WORK FLOW<i>.</i></span></div>
   </div>
 </footer>
 

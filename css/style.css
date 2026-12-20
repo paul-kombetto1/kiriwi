@@ -961,3 +961,80 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .agents li{display:block;position:relative;padding-left:20px}
 .agents li::before{position:absolute;left:0;top:0}
 @media (max-width:620px){.ag-r{display:none}}
+
+/* =========================================================
+   V4 : langue, formulaire court, assistant, cinq flux
+   ========================================================= */
+.menu>a.lang{font:600 12.5px var(--f-rep);letter-spacing:.12em;color:var(--mut);padding:8px 11px;border:1px solid var(--line2);border-radius:10px}
+.menu>a.lang::after{display:none}
+.menu>a.lang:hover{color:#fff;border-color:rgba(227,231,239,.4)}
+.nav-r{display:flex;align-items:center;gap:12px}
+.nav-r .lang{font:600 12.5px var(--f-rep);letter-spacing:.12em;color:var(--mut);padding:11px 13px;border:1px solid var(--line2);border-radius:12px}
+.nav-r .lang:hover{color:#fff}
+@media (min-width:901px) and (max-width:1300px){.menu{gap:20px}.menu>a.nav-work{padding-left:12px}}
+@media (max-width:900px){.menu>a.lang{align-self:flex-start;margin-top:16px;border-bottom:1px solid var(--line2);padding:10px 14px}}
+
+/* Formulaire de diagnostic */
+.dg-form{grid-area:chat;align-self:center;position:relative;padding:34px 34px 30px;border-radius:28px;background:rgba(24,35,56,.82);border:1px solid var(--line2);box-shadow:0 40px 120px -40px rgba(22,93,255,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dgf-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:26px}
+.dgf-top b{font:400 32px/1.05 var(--f-voix)}
+.dgf-top span{font:600 12px var(--f-rep);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+.dgf-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}
+.dg-form .f{display:flex;flex-direction:column;gap:8px;min-width:0;border:0;margin:0;padding:0}
+.dg-form .f.full{grid-column:1/-1}
+.dg-form .f>span,.dg-form legend{font:600 13px var(--f-rep);color:var(--mut);padding:0}
+.dg-form .f em{font-style:normal;color:var(--dim);font-weight:500;margin-left:6px}
+.dg-form input:not([type=radio]),.dg-form select,.dg-form textarea{width:100%;font:400 16.5px var(--f-txt);color:#fff;background:var(--noir);border:1px solid var(--line2);border-radius:14px;padding:14px 16px;transition:border-color .3s,box-shadow .3s}
+.dg-form select option{background:var(--marine)}
+.dg-form textarea{resize:vertical;min-height:84px}
+.dg-form input::placeholder,.dg-form textarea::placeholder{color:#5f687b}
+.dg-form input:focus,.dg-form select:focus,.dg-form textarea:focus{outline:none;border-color:var(--bleu);box-shadow:0 0 0 4px rgba(22,93,255,.25)}
+.dg-form .bad input,.dg-form .bad select{border-color:rgba(255,179,102,.75)}
+.dg-form .err{font:500 12.5px var(--f-rep);color:var(--orange);min-height:0}
+.dg-form .err:empty{display:none}
+.seg{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.seg label{position:relative;cursor:pointer}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg span{display:block;font:600 14px var(--f-rep);padding:12px 16px;border-radius:999px;border:1px solid var(--line2);background:var(--noir);transition:all .25s}
+.seg label:hover span{border-color:var(--cyan);color:var(--cyan)}
+.seg input:checked+span{background:var(--bleu);border-color:var(--bleu);color:#fff}
+.seg input:focus-visible+span{box-shadow:0 0 0 4px rgba(22,93,255,.35)}
+.dgf-send{width:100%;justify-content:center;margin-top:24px;padding:18px}
+.dgf-send svg{width:16px;height:16px}
+.dgf-note{margin:14px 0 0;font-size:13.5px;color:var(--dim);text-align:center}
+.dg-form.sent>.dgf-top,.dg-form.sent>.dgf-grid,.dg-form.sent>.dgf-send,.dg-form.sent>.dgf-note{display:none}
+.dgf-done{text-align:center;padding:30px 6px 10px;outline:none;animation:pop .5s var(--ease) both}
+.dgf-done .seal{width:84px;height:84px;margin:0 auto 22px}
+.dgf-done h3{font:400 44px/1.05 var(--f-voix);margin:0 0 14px}
+.dgf-done p{color:var(--mut);margin:0 auto;max-width:44ch}
+.dgf-acts{display:flex;justify-content:center;align-items:center;gap:18px;flex-wrap:wrap;margin-top:26px}
+.dgf-edit{font:600 14px var(--f-rep);color:var(--dim)}
+.dgf-edit:hover{color:#fff}
+@media (max-width:620px){
+  .dg-form{padding:26px 20px 22px;border-radius:22px}
+  .dgf-grid{grid-template-columns:1fr}
+  .dgf-top{flex-direction:column;gap:8px}
+}
+
+/* Assistant de l'accueil */
+.ask-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.ask-chat{grid-area:auto;height:560px;min-height:0}
+.ask-chat .chat-log{padding-bottom:16px}
+.ask-chat .msg.bot{max-width:90%}
+.ask-sugg{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.ask-sugg::-webkit-scrollbar{display:none}
+.ask-sugg button{flex:none;font:600 13px var(--f-rep);padding:9px 14px;border-radius:999px;border:1px solid var(--line2);background:var(--noir);color:var(--mut);transition:all .25s}
+.ask-sugg button:hover{border-color:var(--cyan);color:var(--cyan)}
+.ask-link{display:block;margin-top:10px;font:600 14px var(--f-rep);color:var(--cyan)}
+.ask-link:hover{color:#fff}
+@media (max-width:1100px){.ask-grid{grid-template-columns:1fr;gap:44px}}
+@media (max-width:620px){.ask-chat{height:540px}}
+
+/* Métiers : six onglets */
+@media (max-width:700px){
+  .tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;margin:0 -20px 40px;padding:0 20px 6px;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:none}
+}
+.ask-intro .lead{margin-top:26px}
+@media (min-width:621px){.ask-sugg{flex-wrap:wrap;overflow:visible}}

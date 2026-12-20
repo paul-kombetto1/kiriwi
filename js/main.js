@@ -10,6 +10,8 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
   var hasIO = 'IntersectionObserver' in window;
+  var EN = root.lang === 'en';
+  var t = function (fr, en) { return EN ? en : fr; };
 
   /* ---------- Barre de progression et en-tête ---------- */
   var bar = $('.progress'), nav = $('.nav');
@@ -100,8 +102,8 @@
   if (lake) {
     var NS = 'http://www.w3.org/2000/svg', W = 640, H = 600, CX = 320, CY = 300;
     var sm = lake.clientWidth < 520, SW = sm ? 168 : 132, OX = sm ? 442 : 486, CH = sm ? 50 : 38, FS = sm ? 18 : 13, TX = sm ? 38 : 32;
-    var src = ['E-mails', 'Formulaires', 'WhatsApp', 'Candidatures', 'Factures', 'Devis'];
-    var out = ['Prospect qualifié', 'CRM à jour', 'Réponse < 1 min'];
+    var src = t(['E-mails', 'Formulaires', 'WhatsApp', 'Candidatures', 'Factures', 'Devis'], ['Emails', 'Forms', 'WhatsApp', 'Applications', 'Invoices', 'Quotes']);
+    var out = t(['Prospect qualifié', 'CRM à jour', 'Réponse < 1 min'], ['Qualified lead', 'CRM up to date', 'Reply < 1 min']);
     var svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.setAttribute('aria-hidden', 'true');
     var sy = function (i) { return 60 + i * 96; }, oy = function (i) { return 170 + i * 130; };
@@ -169,7 +171,7 @@
   /* ---------- Texte qui part et revient (héros) ---------- */
   var tk = $('#ticker');
   if (tk && !reduce && !SHOT) {
-    var msgs = ['Un prospect reçoit sa réponse en 18 secondes', 'Douze candidatures triées et résumées dans Slack', 'Une facture lue, vérifiée et classée', 'Rendez-vous confirmé, agenda à jour', 'Certificats envoyés aux participants de la session', 'Les relances du jour sont prêtes à valider', 'Un agent répond depuis vos documents, sur vos serveurs'];
+    var msgs = t(['Un prospect reçoit sa réponse en 18 secondes', 'Douze candidatures triées et résumées dans Slack', 'Une facture lue, vérifiée et classée', 'Rendez-vous confirmé, agenda à jour', 'Certificats envoyés aux participants de la session', 'Les relances du jour sont prêtes à valider', 'Un agent répond depuis vos documents, sur vos serveurs'], ['A lead gets a reply in 18 seconds', 'Twelve applications sorted and summarised in Slack', 'An invoice read, checked and filed', 'Meeting confirmed, calendar updated', 'Certificates sent to every participant', 'Today’s follow-ups are ready to approve', 'An agent answers from your documents, on your servers']);
     var mi = 0;
     setInterval(function () {
       var cur = tk.querySelector('span:not(.out)'); mi = (mi + 1) % msgs.length;
@@ -221,14 +223,14 @@
   var metricHTML = function (p) {
     return p.metric ? '<div class="metric"><b>' + esc(p.metric.v) + '</b><span>' + esc(p.metric.l) + ' · <em>' + esc(p.metric.kind) + '</em></span></div>' : '<span></span>';
   };
-  var MORE = '<span class="more">Voir le cas ' + ARROW + '</span>';
+  var MORE = '<span class="more">' + t('Voir le cas', 'See the case') + ' ' + ARROW + '</span>';
   var projAttrs = function (p, cls) {
-    return '<article class="' + cls + ' proj spot rv" data-id="' + p.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(p.name) + ', voir le cas">';
+    return '<article class="' + cls + ' proj spot rv" data-id="' + p.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(p.name) + t(', voir le cas', ', see the case') + '">';
   };
   var flowBox = function (p) {
-    return '<div class="pipe-box"><div class="cap"><span>Le flux</span><span><i>●</i> étape IA</span></div>' + pipeHTML(p.chain) + '</div>';
+    return '<div class="pipe-box"><div class="cap"><span>' + t('Le flux', 'The flow') + '</span><span><i>●</i> ' + t('étape IA', 'AI step') + '</span></div>' + pipeHTML(p.chain) + '</div>';
   };
-  var useHTML = function (p) { return '<p class="use"><b>À quoi ça sert</b>' + esc(p.pitch) + '</p>'; };
+  var useHTML = function (p) { return '<p class="use"><b>' + t('À quoi ça sert', 'What it does') + '</b>' + esc(p.pitch) + '</p>'; };
 
   /* Accueil : un chapitre par projet */
   var chapHTML = function (p) {
@@ -296,12 +298,12 @@
   if (jt) {
     var jour = $('#construit'), feat = P.filter(function (p) { return p.featured <= 6; });
     jt.innerHTML = feat.map(chapHTML).join('') +
-      '<a class="chap chap-end" href="systemes.html"><span class="ov">Et ce n’est qu’un début</span>' +
-      '<span class="end-big">+' + (P.length - feat.length) + '</span><span class="end-t">autres systèmes : support client, recrutement, formation, IA appliquée et produits sur mesure.</span>' +
-      '<span class="btn btn-p">Explorer nos 20+ systèmes ' + ARROW + '</span></a>';
+      '<a class="chap chap-end" href="systemes.html"><span class="ov">' + t('Et ce n’est qu’un début', 'And that’s just the start') + '</span>' +
+      '<span class="end-big">+' + (P.length - feat.length) + '</span><span class="end-t">' + t('autres systèmes : support client, recrutement, formation, IA appliquée et produits sur mesure.', 'more systems: customer support, recruitment, training, applied AI and custom products.') + '</span>' +
+      '<span class="btn btn-p">' + t('Explorer nos 20+ systèmes', 'Explore our 20+ systems') + ' ' + ARROW + '</span></a>';
     var jSt = $('#jSteps');
     jSt.innerHTML = feat.map(function (p, i) { return '<li><button type="button" data-j="' + i + '"><span>' + numOf(p) + '</span>' + esc(p.name) + '</button></li>'; }).join('') +
-      '<li><button type="button" data-j="' + feat.length + '"><span>+' + (P.length - feat.length) + '</span>Toutes</button></li>';
+      '<li><button type="button" data-j="' + feat.length + '"><span>+' + (P.length - feat.length) + '</span>' + t('Toutes', 'All') + '</button></li>';
     watch(jour); arm(jt);
     var panels = $$('.chap', jt), sb = $$('button', jSt), fill = $('.j-rail i');
     var pin = function () { return !reduce && !SHOT && innerWidth > 900 && innerHeight > 700; };
@@ -374,7 +376,7 @@
     addEventListener('scroll', onSpine, { passive: true }); onSpine();
 
     var fbar = $('.filters .wrap');
-    var cats = [['all', 'Tout']].concat(Object.keys(CT).map(function (k) { return [k, CT[k]]; }));
+    var cats = [['all', t('Tout', 'All')]].concat(Object.keys(CT).map(function (k) { return [k, CT[k]]; }));
     fbar.innerHTML = cats.map(function (c, i) {
       var n = c[0] === 'all' ? P.length : P.filter(function (p) { return p.cat === c[0]; }).length;
       return '<button type="button" data-f="' + c[0] + '" aria-pressed="' + (i ? 'false' : 'true') + '">' + esc(c[1]) + '<small>' + n + '</small></button>';
@@ -411,17 +413,17 @@
     var render = function () {
       var p = byId(list[idx]); if (!p) return;
       var res = p.metric
-        ? '<div class="res"><b>' + esc(p.metric.v) + '</b><span>' + esc(p.result) + '<em>Chiffre ' + esc(p.metric.kind) + '</em></span></div>'
+        ? '<div class="res"><b>' + esc(p.metric.v) + '</b><span>' + esc(p.result) + '<em>' + t('Chiffre ', 'Figure: ') + esc(p.metric.kind) + '</em></span></div>'
         : '<div class="res plain"><span>' + esc(p.result) + '</span></div>';
       body.innerHTML =
         '<div class="case-top"><span class="sector">' + esc(p.sector) + '</span>' + badgesHTML(p) + '</div>' +
         '<h2 id="mTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.title) + '</p>' +
         '<p class="pitch">' + esc(p.pitch) + '</p>' +
-        '<div class="pipe-box"><div class="cap"><span>Le flux, étape par étape</span><span><i>●</i> étape assurée par l’IA</span></div>' + pipeHTML(p.chain) + '</div>' +
-        '<div class="blk"><h4>Le problème</h4><p>' + esc(p.problem) + '</p></div>' +
-        '<div class="blk"><h4>Ce que fait le système</h4><ol class="sol">' + p.solution.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
-        '<div class="blk"><h4>Le résultat</h4>' + res + '</div>' +
-        '<div class="blk"><h4>Outils</h4><div class="chips">' + p.tools.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>';
+        '<div class="pipe-box"><div class="cap"><span>' + t('Le flux, étape par étape', 'The flow, step by step') + '</span><span><i>●</i> ' + t('étape assurée par l’IA', 'step handled by AI') + '</span></div>' + pipeHTML(p.chain) + '</div>' +
+        '<div class="blk"><h4>' + t('Le problème', 'The problem') + '</h4><p>' + esc(p.problem) + '</p></div>' +
+        '<div class="blk"><h4>' + t('Ce que fait le système', 'What the system does') + '</h4><ol class="sol">' + p.solution.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ol></div>' +
+        '<div class="blk"><h4>' + t('Le résultat', 'The result') + '</h4>' + res + '</div>' +
+        '<div class="blk"><h4>' + t('Outils', 'Tools') + '</h4><div class="chips">' + p.tools.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>';
       $('#mCount').textContent = (idx + 1) + ' / ' + list.length;
       body.scrollTop = 0;
       body.classList.remove('show'); void body.offsetWidth; body.classList.add('show');
@@ -480,9 +482,9 @@
         swap.innerHTML =
           '<div><span class="ov">' + esc(M[mi2].label) + ' · ' + esc(f.name) + '</span><h3>' + esc(f.title) + '</h3></div>' +
           '<div class="pipe-box">' + pipeHTML(f.chain) + '</div>' +
-          '<div class="ba"><div class="before"><span class="k">Aujourd’hui</span><p>' + esc(f.before) + '</p></div><div class="after"><span class="k">Avec Kiziwa</span><p>' + esc(f.after) + '</p></div></div>' +
-          '<div class="foot-row"><span class="offer-tag">Offre <b>' + esc(f.offer) + '</b></span>' +
-          (f.proof && byId(f.proof) ? '<button type="button" class="btn btn-g" data-proof="' + f.proof + '">Voir un système proche ' + ARROW + '</button>' : '<a class="btn btn-g" href="diagnostic.html">En parler au diagnostic ' + ARROW + '</a>') + '</div>';
+          '<div class="ba"><div class="before"><span class="k">' + t('Aujourd’hui', 'Today') + '</span><p>' + esc(f.before) + '</p></div><div class="after"><span class="k">' + t('Avec Kiziwa', 'With Kiziwa') + '</span><p>' + esc(f.after) + '</p></div></div>' +
+          '<div class="foot-row"><span class="offer-tag">' + t('Offre', 'Offer') + ' <b>' + esc(f.offer) + '</b></span>' +
+          (f.proof && byId(f.proof) ? '<button type="button" class="btn btn-g" data-proof="' + f.proof + '">' + t('Voir un système proche', 'See a similar system') + ' ' + ARROW + '</button>' : '<a class="btn btn-g" href="diagnostic.html">' + t('En parler au diagnostic', 'Discuss it in the assessment') + ' ' + ARROW + '</a>') + '</div>';
         if (!reduce && !SHOT) $$('.pipe', swap).forEach(function (x) { x.classList.add('run'); });
         stage.classList.remove('leaving');
       };
