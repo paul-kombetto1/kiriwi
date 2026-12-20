@@ -433,3 +433,4 @@ body.lock{overflow:hidden}
 .chain .lk{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .shot .rv{opacity:1!important;transform:none!important;transition:none!important}
 .award b sup,.stat b sup{line-height:0;font-size:.55em}
+.shot .step{transition:none!important}
