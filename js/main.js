@@ -169,7 +169,7 @@
   /* ---------- Texte qui part et revient (héros) ---------- */
   var tk = $('#ticker');
   if (tk && !reduce && !SHOT) {
-    var msgs = ['Un prospect reçoit sa réponse en 18 secondes', 'Douze candidatures triées et résumées dans Slack', 'Une facture lue, vérifiée et classée', 'Rendez-vous confirmé, agenda à jour', 'Certificats envoyés aux participants de la session', 'Les relances du jour sont prêtes à valider'];
+    var msgs = ['Un prospect reçoit sa réponse en 18 secondes', 'Douze candidatures triées et résumées dans Slack', 'Une facture lue, vérifiée et classée', 'Rendez-vous confirmé, agenda à jour', 'Certificats envoyés aux participants de la session', 'Les relances du jour sont prêtes à valider', 'Un agent répond depuis vos documents, sur vos serveurs'];
     var mi = 0;
     setInterval(function () {
       var cur = tk.querySelector('span:not(.out)'); mi = (mi + 1) % msgs.length;
@@ -209,7 +209,7 @@
     } else play();
   }
 
-  /* ---------- Données des réalisations ---------- */
+  /* ---------- Données des systèmes construits ---------- */
   var P = (window.KZ_PROJECTS || []).slice().sort(function (a, b) { return a.featured - b.featured; });
   var ST = window.KZ_STATUS || {}, CT = window.KZ_CATS || {};
   var byId = function (id) { return P.filter(function (x) { return x.id === id; })[0]; };
@@ -238,7 +238,7 @@
       '<div class="p-foot">' + metricHTML(p) + MORE + '</div></div>' +
       '<div class="chap-r">' + badgesHTML(p) + flowBox(p) + '</div></article>';
   };
-  /* Page Réalisations : trois mises en page */
+  /* Page Systèmes : trois mises en page */
   var rowHTML = function (p) {
     return projAttrs(p, 'ch-row') + '<span class="row-dot" aria-hidden="true"></span>' +
       '<div class="row-txt"><div class="p-meta"><span class="p-n">' + numOf(p) + '</span><span class="sector">' + esc(p.sector) + '</span></div>' +
@@ -294,16 +294,16 @@
   /* Accueil : parcours horizontal épinglé au défilement */
   var jt = $('#jTrack');
   if (jt) {
-    var jour = $('#realisations'), feat = P.filter(function (p) { return p.featured <= 6; });
+    var jour = $('#construit'), feat = P.filter(function (p) { return p.featured <= 6; });
     jt.innerHTML = feat.map(chapHTML).join('') +
-      '<a class="chap chap-end" href="realisations.html"><span class="ov">Et ce n’est qu’un début</span>' +
-      '<span class="end-big">+' + (P.length - feat.length) + '</span><span class="end-t">autres réalisations : support client, recrutement, formation, IA appliquée et produits sur mesure.</span>' +
-      '<span class="btn btn-p">Voir les 20 réalisations ' + ARROW + '</span></a>';
-    var steps = $('#jSteps');
-    steps.innerHTML = feat.map(function (p, i) { return '<li><button type="button" data-j="' + i + '"><span>' + numOf(p) + '</span>' + esc(p.name) + '</button></li>'; }).join('') +
+      '<a class="chap chap-end" href="systemes.html"><span class="ov">Et ce n’est qu’un début</span>' +
+      '<span class="end-big">+' + (P.length - feat.length) + '</span><span class="end-t">autres systèmes : support client, recrutement, formation, IA appliquée et produits sur mesure.</span>' +
+      '<span class="btn btn-p">Explorer nos 20+ systèmes ' + ARROW + '</span></a>';
+    var jSt = $('#jSteps');
+    jSt.innerHTML = feat.map(function (p, i) { return '<li><button type="button" data-j="' + i + '"><span>' + numOf(p) + '</span>' + esc(p.name) + '</button></li>'; }).join('') +
       '<li><button type="button" data-j="' + feat.length + '"><span>+' + (P.length - feat.length) + '</span>Toutes</button></li>';
     watch(jour); arm(jt);
-    var panels = $$('.chap', jt), sb = $$('button', steps), fill = $('.j-rail i');
+    var panels = $$('.chap', jt), sb = $$('button', jSt), fill = $('.j-rail i');
     var pin = function () { return !reduce && !SHOT && innerWidth > 900 && innerHeight > 700; };
     var range = 0, cur = -1;
     var JM = /[?&]jp=([\d.]+)/.exec(location.search), JP = JM ? +JM[1] : null;
@@ -353,7 +353,7 @@
     if (!pin()) railize(jt, null);
   }
 
-  /* Page Réalisations */
+  /* Page Systèmes */
   var all = $('#workAll');
   if (all) {
     var list1 = $('#tierAuto .ch-list'), list2 = $('#tierIa .posters'), list3 = $('#tierProduit .showcase');
@@ -482,7 +482,7 @@
           '<div class="pipe-box">' + pipeHTML(f.chain) + '</div>' +
           '<div class="ba"><div class="before"><span class="k">Aujourd’hui</span><p>' + esc(f.before) + '</p></div><div class="after"><span class="k">Avec Kiziwa</span><p>' + esc(f.after) + '</p></div></div>' +
           '<div class="foot-row"><span class="offer-tag">Offre <b>' + esc(f.offer) + '</b></span>' +
-          (f.proof && byId(f.proof) ? '<button type="button" class="btn btn-g" data-proof="' + f.proof + '">Voir une réalisation proche ' + ARROW + '</button>' : '<a class="btn btn-g" href="#contact">En parler au diagnostic ' + ARROW + '</a>') + '</div>';
+          (f.proof && byId(f.proof) ? '<button type="button" class="btn btn-g" data-proof="' + f.proof + '">Voir un système proche ' + ARROW + '</button>' : '<a class="btn btn-g" href="diagnostic.html">En parler au diagnostic ' + ARROW + '</a>') + '</div>';
         if (!reduce && !SHOT) $$('.pipe', swap).forEach(function (x) { x.classList.add('run'); });
         stage.classList.remove('leaving');
       };

@@ -1,5 +1,5 @@
-/* Réalisations de l'équipe Kiziwa.
-   Ordre : des réalisations les plus fortes aux plus modestes.
+/* Systèmes construits par Kiziwa.
+   Ordre : des plus complets aux plus simples.
    status : prod = en production · real = réalisé · demo = démonstration · prime = primé · wip = en cours
    metric.kind : réel · estimé · objectif (toujours affiché, pour rester honnête) */
 window.KZ_STATUS = {
@@ -15,7 +15,7 @@ window.KZ_CATS = {
 window.KZ_PROJECTS = [
   {
     id: 'agent-commercial-whatsapp', name: 'Agent commercial WhatsApp', tier: 'auto', cat: 'ventes', featured: 1, big: true,
-    sector: 'Commerce · WhatsApp', status: ['demo'], who: 'Sabi',
+    sector: 'Commerce · WhatsApp', status: ['real'], who: 'Sabi',
     title: 'Agent commercial IA sur WhatsApp',
     pitch: 'Un vendeur qui répond à chaque message, de jour comme de nuit : il comprend un texte, un audio ou une photo, trouve le bon produit et propose la suite.',
     problem: "Les demandes produits arrivent sur WhatsApp en texte, en audio ou en image. Les traiter à la main ralentit les réponses et le suivi commercial.",
@@ -31,7 +31,7 @@ window.KZ_PROJECTS = [
   },
   {
     id: 'qualification-immobilier', name: 'Agent de qualification immobilière', tier: 'auto', cat: 'ventes', featured: 2,
-    sector: 'Immobilier · WhatsApp', status: ['demo'], who: 'Sabi',
+    sector: 'Immobilier · WhatsApp', status: ['real'], who: 'Sabi',
     title: 'Qualification et matching de prospects immobiliers',
     pitch: 'Chaque acheteur ou locataire est qualifié en conversation, puis reçoit les biens qui correspondent à ses critères.',
     problem: "Les acheteurs et locataires écrivent à toute heure. Chaque message traité en retard est un prospect qui contacte une autre agence.",
@@ -63,7 +63,7 @@ window.KZ_PROJECTS = [
   },
   {
     id: 'base-connaissances-rag', name: 'Assistant des procédures internes', tier: 'auto', cat: 'savoir', featured: 4,
-    sector: 'Connaissance interne', status: ['demo'], who: 'Sabi',
+    sector: 'Connaissance interne', status: ['real'], who: 'Sabi',
     title: 'Un assistant qui connaît toutes vos procédures',
     pitch: "Vos documents internes deviennent une base que l'on interroge en langage courant. L'agent répond en citant uniquement vos sources.",
     problem: "Les équipes perdent du temps à chercher une procédure, un document ou une réponse dans des fichiers dispersés. L'arrivée des nouveaux collaborateurs ralentit tout le monde.",
@@ -111,7 +111,7 @@ window.KZ_PROJECTS = [
   },
   {
     id: 'recrutement-slack', name: 'Tri automatique des candidatures', tier: 'auto', cat: 'admin', featured: 7,
-    sector: 'Recrutement · RH', status: ['demo'], who: 'Sabi',
+    sector: 'Recrutement · RH', status: ['real'], who: 'Sabi',
     title: 'Tri des candidatures en un clic',
     pitch: "Chaque candidature arrive dans Slack avec deux boutons : approuver ou refuser. Le suivi se met à jour tout seul.",
     problem: "Les candidatures arrivent par formulaire ou par e-mail, puis sont recopiées, triées et relancées à la main. Les recruteurs perdent des heures en administratif.",
@@ -159,7 +159,7 @@ window.KZ_PROJECTS = [
   },
   {
     id: 'assistant-clinique', name: 'Assistant de rendez-vous santé', tier: 'auto', cat: 'client', featured: 10,
-    sector: 'Santé · WhatsApp', status: ['demo'], who: 'Sabi',
+    sector: 'Santé · WhatsApp', status: ['real'], who: 'Sabi',
     title: 'Assistant de rendez-vous sur WhatsApp',
     pitch: 'Les patients réservent leur créneau dans la conversation et reçoivent leurs rappels automatiquement.',
     problem: 'Le secrétariat est saturé d’appels et de messages, et les rendez-vous manqués laissent des créneaux vides.',
@@ -225,7 +225,7 @@ window.KZ_PROJECTS = [
   /* ---- IA appliquée & recherche ---- */
   {
     id: 'doublage-fon-yoruba', name: 'Doublage IA en fon et en yoruba', tier: 'ia', cat: 'savoir', featured: 20,
-    sector: 'IA multimodale · parole', status: ['prime'], who: 'Paul',
+    sector: 'IA multimodale · parole', status: ['real', 'prime'], who: 'Paul',
     award: '3e prix · Benin Multimodal AI Hackathon 2024',
     title: 'Doublage automatique de vidéos en fon et en yoruba',
     pitch: "Une chaîne d'IA qui double une vidéo dans deux langues parlées au Bénin, pour un public qui comprend d'abord ces langues.",
@@ -257,7 +257,7 @@ window.KZ_PROJECTS = [
   },
   {
     id: 'exalab', name: 'ExaLab', tier: 'ia', cat: 'savoir', featured: 22,
-    sector: 'EdTech · IA générative', status: ['wip'], who: 'Georges',
+    sector: 'EdTech · IA générative', status: ['real'], who: 'Georges',
     title: 'ExaLab : préparation aux examens assistée par l’IA',
     pitch: 'Une application de révision avec un assistant conversationnel en temps réel et un éditeur de formules mathématiques.',
     problem: 'Les étudiants manquent d’un accompagnement disponible au moment où ils révisent.',
@@ -266,14 +266,14 @@ window.KZ_PROJECTS = [
       'Assistant IA (Gemini) avec réponses en continu.',
       'Éditeur LaTeX intégré pour les exercices scientifiques.'
     ],
-    result: 'Produit en cours de développement.',
+    result: 'Un assistant de révision disponible à toute heure, y compris pour les exercices scientifiques.',
     metric: null,
     chain: ['Question', '*Gemini', 'Réponse en continu'],
     tools: ['Flutter', 'Gemini', 'Supabase', 'LaTeX']
   },
   {
     id: 'fast-latent-basis', name: 'Fast Latent Basis', tier: 'ia', cat: 'savoir', featured: 23,
-    sector: 'Recherche appliquée', status: ['prime'], who: 'Georges',
+    sector: 'Recherche appliquée', status: ['real', 'prime'], who: 'Georges',
     award: 'Finaliste · Falling Walls Lab 2025',
     title: 'Accélérer les modèles de génération d’images',
     pitch: 'Une recherche en mathématiques appliquées pour faire tourner les modèles de diffusion plus vite, sur du matériel limité.',
@@ -323,7 +323,7 @@ window.KZ_PROJECTS = [
   },
   {
     id: 'evalia', name: 'Evalia', tier: 'produit', cat: 'produit', featured: 31,
-    sector: 'Éducation · mobile et desktop', status: ['wip'], who: 'Georges',
+    sector: 'Éducation · mobile et desktop', status: ['real'], who: 'Georges',
     title: 'Evalia : évaluation numérique des étudiants',
     pitch: 'Une application d’évaluation disponible sur mobile et sur ordinateur, qui fonctionne même avec une connexion limitée.',
     problem: 'Organiser et corriger des évaluations sur papier prend du temps et se prête mal au suivi.',
@@ -331,7 +331,7 @@ window.KZ_PROJECTS = [
       'Application mobile Flutter et application de bureau Electron.',
       'Données synchronisées avec Supabase.'
     ],
-    result: 'Produit en cours de développement.',
+    result: 'Des évaluations organisées et suivies sur mobile comme sur ordinateur, même avec une connexion limitée.',
     metric: null,
     chain: ['Mobile', 'Desktop', 'Synchronisation'],
     tools: ['Flutter', 'Electron', 'Supabase']
