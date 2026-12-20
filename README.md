@@ -5,8 +5,8 @@ Site de l'agence Kiziwa : automatisations et agents IA pour les PME de services 
 En ligne : https://paul-kombetto1.github.io/kiziwa/
 
 ## Pages
-- `index.html` : accueil (offres, démonstration LeadFlow, réalisations choisies, explorateur « Votre métier », méthode et prix, équipe, engagements, FAQ, contact).
-- `realisations.html` : les 20 réalisations de l'équipe, filtrables, avec une fiche détaillée par projet.
+- `index.html` : accueil (offres, démonstration LeadFlow, explorateur « Votre métier », parcours horizontal des réalisations, méthode et prix, engagements, FAQ, contact).
+- `realisations.html` : les 20 réalisations, filtrables, en trois mises en page (zigzag, affiches en défilé, vitrines), avec une fiche détaillée par projet.
 
 ## Modifier le contenu
 - Projets : `js/data.js` (ordre, statut, textes, outils).

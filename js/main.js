@@ -213,42 +213,69 @@
   var P = (window.KZ_PROJECTS || []).slice().sort(function (a, b) { return a.featured - b.featured; });
   var ST = window.KZ_STATUS || {}, CT = window.KZ_CATS || {};
   var byId = function (id) { return P.filter(function (x) { return x.id === id; })[0]; };
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  var numOf = function (p) { return pad(P.indexOf(p) + 1); };
   var badgesHTML = function (p) {
     return '<div class="badges">' + p.status.map(function (s) { return '<span class="badge ' + s + '">' + (s === 'prime' && p.award ? esc(p.award) : ST[s]) + '</span>'; }).join('') + '</div>';
   };
   var metricHTML = function (p) {
-    return p.metric ? '<div class="metric"><b>' + esc(p.metric.v) + '</b><span>' + esc(p.metric.l) + ' · <em>' + esc(p.metric.kind) + '</em></span></div>' : '<span class="by">Conçu par <b>' + esc(p.who) + '</b></span>';
+    return p.metric ? '<div class="metric"><b>' + esc(p.metric.v) + '</b><span>' + esc(p.metric.l) + ' · <em>' + esc(p.metric.kind) + '</em></span></div>' : '<span></span>';
   };
-  var cardHTML = function (p, big) {
-    var head = '<div class="case-top"><span class="sector">' + esc(p.sector) + '</span>' + badgesHTML(p) + '</div>' +
-      '<h3>' + esc(p.title) + '</h3>' +
-      '<p class="use"><b>À quoi ça sert</b>' + esc(p.pitch) + '</p>';
-    var flow = '<div class="pipe-box">' + pipeHTML(p.chain) + '</div>';
-    var foot = '<div class="case-foot">' + metricHTML(p) + '<span class="more">Voir le cas ' + ARROW + '</span></div>';
-    var inner = big ? '<div class="col">' + head + foot + '</div><div class="col">' + flow + '</div>' : head + flow + foot;
-    return '<article class="case spot rv' + (big ? ' big' : '') + '" data-id="' + p.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(p.title) + ', voir le cas">' + inner + '</article>';
+  var MORE = '<span class="more">Voir le cas ' + ARROW + '</span>';
+  var projAttrs = function (p, cls) {
+    return '<article class="' + cls + ' proj spot rv" data-id="' + p.id + '" tabindex="0" role="button" aria-haspopup="dialog" aria-label="' + esc(p.name) + ', voir le cas">';
+  };
+  var flowBox = function (p) {
+    return '<div class="pipe-box"><div class="cap"><span>Le flux</span><span><i>●</i> étape IA</span></div>' + pipeHTML(p.chain) + '</div>';
+  };
+  var useHTML = function (p) { return '<p class="use"><b>À quoi ça sert</b>' + esc(p.pitch) + '</p>'; };
+
+  /* Accueil : un chapitre par projet */
+  var chapHTML = function (p) {
+    return projAttrs(p, 'chap') +
+      '<div class="chap-l"><div class="p-meta"><span class="p-n">' + numOf(p) + '</span><span class="sector">' + esc(p.sector) + '</span></div>' +
+      '<h3 class="p-name">' + esc(p.name) + '</h3>' + useHTML(p) +
+      '<div class="p-foot">' + metricHTML(p) + MORE + '</div></div>' +
+      '<div class="chap-r">' + badgesHTML(p) + flowBox(p) + '</div></article>';
+  };
+  /* Page Réalisations : trois mises en page */
+  var rowHTML = function (p) {
+    return projAttrs(p, 'ch-row') + '<span class="row-dot" aria-hidden="true"></span>' +
+      '<div class="row-txt"><div class="p-meta"><span class="p-n">' + numOf(p) + '</span><span class="sector">' + esc(p.sector) + '</span></div>' +
+      '<h3 class="p-name">' + esc(p.name) + '</h3>' + useHTML(p) +
+      '<div class="p-foot">' + metricHTML(p) + MORE + '</div></div>' +
+      '<div class="row-vis">' + badgesHTML(p) + flowBox(p) +
+      '<div class="chips">' + p.tools.slice(0, 4).map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div></article>';
+  };
+  var posterHTML = function (p) {
+    return projAttrs(p, 'poster') + '<span class="big-n" aria-hidden="true">' + numOf(p) + '</span>' +
+      '<span class="sector">' + esc(p.sector) + '</span>' +
+      '<h3 class="p-name">' + esc(p.name) + '</h3>' + useHTML(p) + badgesHTML(p) +
+      '<div class="chain">' + p.chain.map(function (c) { var ai = c.charAt(0) === '*'; return '<span' + (ai ? ' class="ai"' : '') + '>' + esc(ai ? c.slice(1) : c) + '</span>'; }).join('<i aria-hidden="true">→</i>') + '</div>' +
+      MORE + '</article>';
+  };
+  var showHTML = function (p) {
+    return projAttrs(p, 'vitrine') + '<div class="p-meta"><span class="p-n">' + numOf(p) + '</span><span class="sector">' + esc(p.sector) + '</span></div>' +
+      '<h3 class="p-name">' + esc(p.name) + '</h3>' + useHTML(p) +
+      '<div class="p-foot">' + (p.metric ? metricHTML(p) : badgesHTML(p)) + MORE + '</div></article>';
   };
 
-  /* Accueil : défilé horizontal */
-  var rail = $('#workRail');
-  if (rail) {
-    var feat = P.filter(function (p) { return p.featured <= 8; });
-    rail.innerHTML = feat.map(function (p) { return cardHTML(p, false); }).join('');
-    watch(rail); arm(rail);
-    var cards = $$('.case', rail), cnt = $('.rail-ctl .count'), pr = $('.rail-ctl .prog i');
-    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  /* Défilé horizontal à la souris, partagé */
+  var railize = function (rail, ctl) {
+    var cards = function () { return $$('.proj', rail).filter(function (c) { return c.style.display !== 'none'; }); };
+    var cnt = ctl && $('.count', ctl), pr = ctl && $('.prog i', ctl);
+    var step = function () { var c = cards()[0]; return c ? c.offsetWidth + 28 : 1; };
     var upd = function () {
       var max = rail.scrollWidth - rail.clientWidth, p = max > 0 ? rail.scrollLeft / max : 0;
       var w = Math.max(.12, rail.clientWidth / rail.scrollWidth);
       if (pr) { pr.style.width = (w * 100) + '%'; pr.style.transform = 'translateX(' + (p * (1 / w - 1) * 100) + '%)'; }
-      var step = cards[0] ? cards[0].offsetWidth + 28 : 1;
-      if (cnt) cnt.textContent = pad(Math.min(cards.length, Math.round(rail.scrollLeft / step) + 1)) + ' / ' + pad(cards.length);
+      var n = cards().length;
+      if (cnt) cnt.textContent = pad(Math.min(n, Math.round(rail.scrollLeft / step()) + 1)) + ' / ' + pad(n);
     };
     rail.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-    $$('.rail-ctl .arrows button').forEach(function (b) {
-      b.addEventListener('click', function () { rail.scrollBy({ left: +b.getAttribute('data-dir') * (cards[0].offsetWidth + 28), behavior: reduce ? 'auto' : 'smooth' }); });
+    if (ctl) $$('.arrows button', ctl).forEach(function (b) {
+      b.addEventListener('click', function () { rail.scrollBy({ left: +b.getAttribute('data-dir') * step(), behavior: reduce ? 'auto' : 'smooth' }); });
     });
-    // Glisser à la souris
     var down = false, sx = 0, sl = 0, moved = false;
     rail.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = rail.scrollLeft; });
     addEventListener('pointermove', function (e) {
@@ -258,19 +285,94 @@
     });
     addEventListener('pointerup', function () {
       if (!down) return; down = false;
-      if (moved) { rail.classList.remove('drag'); var step = cards[0].offsetWidth + 28; rail.scrollTo({ left: Math.round(rail.scrollLeft / step) * step, behavior: 'smooth' }); setTimeout(function () { moved = false; }, 50); }
+      if (moved) { rail.classList.remove('drag'); rail.scrollTo({ left: Math.round(rail.scrollLeft / step()) * step(), behavior: 'smooth' }); setTimeout(function () { moved = false; }, 50); }
     });
     rail.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); } }, true);
+    return upd;
+  };
+
+  /* Accueil : parcours horizontal épinglé au défilement */
+  var jt = $('#jTrack');
+  if (jt) {
+    var jour = $('#realisations'), feat = P.filter(function (p) { return p.featured <= 6; });
+    jt.innerHTML = feat.map(chapHTML).join('') +
+      '<a class="chap chap-end" href="realisations.html"><span class="ov">Et ce n’est qu’un début</span>' +
+      '<span class="end-big">+' + (P.length - feat.length) + '</span><span class="end-t">autres réalisations : support client, recrutement, formation, IA appliquée et produits sur mesure.</span>' +
+      '<span class="btn btn-p">Voir les 20 réalisations ' + ARROW + '</span></a>';
+    var steps = $('#jSteps');
+    steps.innerHTML = feat.map(function (p, i) { return '<li><button type="button" data-j="' + i + '"><span>' + numOf(p) + '</span>' + esc(p.name) + '</button></li>'; }).join('') +
+      '<li><button type="button" data-j="' + feat.length + '"><span>+' + (P.length - feat.length) + '</span>Toutes</button></li>';
+    watch(jour); arm(jt);
+    var panels = $$('.chap', jt), sb = $$('button', steps), fill = $('.j-rail i');
+    var pin = function () { return !reduce && !SHOT && innerWidth > 900 && innerHeight > 700; };
+    var range = 0, cur = -1;
+    var JM = /[?&]jp=([\d.]+)/.exec(location.search), JP = JM ? +JM[1] : null;
+    if (JP !== null) root.classList.add('jdbg');
+    var setActive = function (i) {
+      if (i === cur) return; cur = i;
+      sb.forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); });
+      panels.forEach(function (c, k) { c.classList.toggle('on', k === i); });
+    };
+    var layout = function () {
+      jour.classList.toggle('pinned', pin());
+      if (pin()) {
+        jt.style.transform = '';
+        var lp = panels[panels.length - 1], padR = parseFloat(getComputedStyle(jt).paddingRight) || 0;
+        range = Math.max(0, lp.offsetLeft + lp.offsetWidth + padR - jt.parentNode.clientWidth);
+        jour.style.height = (innerHeight + range) + 'px';
+      } else { jour.style.height = ''; jt.style.transform = ''; range = 0; }
+      onJ();
+    };
+    var onJ = function () {
+      var p;
+      if (pin()) {
+        var top = jour.getBoundingClientRect().top;
+        p = range ? Math.max(0, Math.min(1, -top / range)) : 0;
+        if (JP !== null) p = JP;
+        var t = p * (panels.length - 1), k = Math.min(panels.length - 2, Math.floor(t)), f = t - k;
+        var xo = function (i) { return Math.min(range, panels[i].offsetLeft - panels[0].offsetLeft); };
+        jt.style.transform = 'translate3d(' + (-(xo(k) + (xo(k + 1) - xo(k)) * f)) + 'px,0,0)';
+      } else {
+        var mx = jt.scrollWidth - jt.clientWidth; p = mx > 0 ? jt.scrollLeft / mx : 0;
+      }
+      if (fill) fill.style.transform = 'scaleX(' + p + ')';
+      setActive(Math.round(p * (panels.length - 1)));
+    };
+    addEventListener('scroll', function () { if (pin()) onJ(); }, { passive: true });
+    jt.addEventListener('scroll', function () { if (!pin()) onJ(); }, { passive: true });
+    addEventListener('resize', layout);
+    addEventListener('load', layout);
+    layout();
+    sb.forEach(function (b) {
+      b.addEventListener('click', function () {
+        var i = +b.getAttribute('data-j'), p = i / (panels.length - 1);
+        if (pin()) scrollTo({ top: jour.getBoundingClientRect().top + scrollY + p * range + 2, behavior: reduce ? 'auto' : 'smooth' });
+        else jt.scrollTo({ left: panels[i].offsetLeft - jt.offsetLeft - 20, behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    if (!pin()) railize(jt, null);
   }
 
-  /* Page Réalisations : niveaux et filtres */
+  /* Page Réalisations */
   var all = $('#workAll');
   if (all) {
-    var tiers = { auto: '#tierAuto', ia: '#tierIa', produit: '#tierProduit' };
-    Object.keys(tiers).forEach(function (t) {
-      $(tiers[t] + ' .grid2').innerHTML = P.filter(function (p) { return p.tier === t; }).map(function (p) { return cardHTML(p, !!p.big); }).join('');
-    });
+    var list1 = $('#tierAuto .ch-list'), list2 = $('#tierIa .posters'), list3 = $('#tierProduit .showcase');
+    list1.innerHTML = P.filter(function (p) { return p.tier === 'auto'; }).map(rowHTML).join('');
+    list2.innerHTML = P.filter(function (p) { return p.tier === 'ia'; }).map(posterHTML).join('');
+    list3.innerHTML = P.filter(function (p) { return p.tier === 'produit'; }).map(showHTML).join('');
     watch(all); arm(all);
+    var updRail = railize(list2, $('#tierIa .rail-ctl'));
+    var zig = function () { $$('.ch-row', list1).filter(function (r) { return r.style.display !== 'none'; }).forEach(function (r, i) { r.classList.toggle('flip', i % 2 === 1); }); };
+    zig();
+    // La colonne vertébrale se remplit au défilement
+    var spine = $('.spine i', all), chs = $('.chapters', all);
+    var onSpine = function () {
+      var r = chs.getBoundingClientRect(), p = SHOT ? 1 : Math.max(0, Math.min(1, (innerHeight * .6 - r.top) / r.height));
+      spine.style.transform = 'scaleY(' + p + ')';
+      $$('.ch-row', list1).forEach(function (row) { var t = row.getBoundingClientRect().top; row.classList.toggle('lit', SHOT || t < innerHeight * .6); });
+    };
+    addEventListener('scroll', onSpine, { passive: true }); onSpine();
+
     var fbar = $('.filters .wrap');
     var cats = [['all', 'Tout']].concat(Object.keys(CT).map(function (k) { return [k, CT[k]]; }));
     fbar.innerHTML = cats.map(function (c, i) {
@@ -281,14 +383,15 @@
       b.addEventListener('click', function () {
         var k = b.getAttribute('data-f');
         $$('button', fbar).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        $$('.case', all).forEach(function (c) {
+        $$('.proj', all).forEach(function (c) {
           var p = byId(c.getAttribute('data-id'));
           c.style.display = (k === 'all' || p.cat === k) ? '' : 'none'; c.classList.add('in');
         });
-        Object.keys(tiers).forEach(function (t) {
-          var sec = $(tiers[t]);
-          sec.style.display = $$('.case', sec).some(function (c) { return c.style.display !== 'none'; }) ? '' : 'none';
+        ['#tierAuto', '#tierIa', '#tierProduit'].forEach(function (t) {
+          var sec = $(t);
+          sec.style.display = $$('.proj', sec).some(function (c) { return c.style.display !== 'none'; }) ? '' : 'none';
         });
+        zig(); list2.scrollLeft = 0; updRail(); onSpine();
         var top = all.getBoundingClientRect().top + scrollY - 150;
         if (scrollY > top) scrollTo({ top: top, behavior: reduce ? 'auto' : 'smooth' });
       });
@@ -301,7 +404,7 @@
   if (modal) {
     var body = $('.panel-body', modal), lastFocus = null, list = [], idx = 0;
     var visibleList = function () {
-      var els = $$('.case').filter(function (c) { return c.offsetParent !== null; });
+      var els = $$('.proj').filter(function (c) { return c.offsetParent !== null; });
       var ids = []; els.forEach(function (c) { var id = c.getAttribute('data-id'); if (ids.indexOf(id) < 0) ids.push(id); });
       return ids.length ? ids : P.map(function (p) { return p.id; });
     };
@@ -312,7 +415,7 @@
         : '<div class="res plain"><span>' + esc(p.result) + '</span></div>';
       body.innerHTML =
         '<div class="case-top"><span class="sector">' + esc(p.sector) + '</span>' + badgesHTML(p) + '</div>' +
-        '<h2 id="mTitle">' + esc(p.title) + '</h2>' +
+        '<h2 id="mTitle">' + esc(p.name) + '</h2><p class="tagline">' + esc(p.title) + '</p>' +
         '<p class="pitch">' + esc(p.pitch) + '</p>' +
         '<div class="pipe-box"><div class="cap"><span>Le flux, étape par étape</span><span><i>●</i> étape assurée par l’IA</span></div>' + pipeHTML(p.chain) + '</div>' +
         '<div class="blk"><h4>Le problème</h4><p>' + esc(p.problem) + '</p></div>' +
@@ -320,7 +423,6 @@
         '<div class="blk"><h4>Le résultat</h4>' + res + '</div>' +
         '<div class="blk"><h4>Outils</h4><div class="chips">' + p.tools.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join('') + '</div></div>';
       $('#mCount').textContent = (idx + 1) + ' / ' + list.length;
-      $('#mWho').innerHTML = 'Conçu par <b>' + esc(p.who) + '</b> · équipe Kiziwa';
       body.scrollTop = 0;
       body.classList.remove('show'); void body.offsetWidth; body.classList.add('show');
       if (!reduce) $$('.pipe', body).forEach(function (x) { x.classList.add('run'); });
@@ -342,7 +444,7 @@
     };
     var move = function (d) { idx = (idx + d + list.length) % list.length; render(); };
     document.addEventListener('click', function (e) {
-      var c = e.target.closest && e.target.closest('.case'); if (c) openCase(c.getAttribute('data-id'));
+      var c = e.target.closest && e.target.closest('.proj'); if (c) openCase(c.getAttribute('data-id'));
     });
     document.addEventListener('keydown', function (e) {
       if (modal.classList.contains('open')) {
@@ -351,7 +453,7 @@
         else if (e.key === 'ArrowLeft') move(-1);
         return;
       }
-      var c = e.target.closest && e.target.closest('.case');
+      var c = e.target.closest && e.target.closest('.proj');
       if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openCase(c.getAttribute('data-id')); }
     });
     $$('[data-step]', modal).forEach(function (b) { b.addEventListener('click', function () { move(+b.getAttribute('data-step')); }); });

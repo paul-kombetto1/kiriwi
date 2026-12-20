@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:site_name" content="Kiziwa">
-<meta property="og:title" content="Kiziwa — Le travail, enfin fluide.">
+<meta property="og:title" content="Kiziwa — Vos processus, enfin fluides.">
 <meta property="og:description" content="Automatisations et agents IA pour les PME de services : chaque prospect traité en moins d'une minute, vos équipes libérées des tâches répétitives.">
 <meta property="og:url" content="https://paul-kombetto1.github.io/kiziwa/">
 <meta property="og:image" content="https://paul-kombetto1.github.io/kiziwa/assets/img/og.png">
@@ -33,13 +33,12 @@
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Kiziwa, accueil"><img src="assets/img/logo-dark.webp" alt="Kiziwa" width="420" height="121"></a>
+    <a class="brand" href="index.html" aria-label="Kiziwa, accueil"><img src="assets/img/logo-dark.webp" alt="Kiziwa" width="760" height="200"></a>
     <nav class="menu" aria-label="Navigation principale">
       <a href="#offres">Offres</a>
       <a href="#metiers">Votre métier</a>
-      <a href="realisations.html">Réalisations</a>
       <a href="#methode">Méthode</a>
-      <a href="#equipe">Équipe</a>
+      <a class="nav-work" href="realisations.html"><i aria-hidden="true"></i>Nos réalisations<b>20</b></a>
       <a class="btn btn-p" href="#contact">Réserver un diagnostic</a>
     </nav>
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false"><span></span></button>
@@ -53,12 +52,12 @@
   <div class="wrap hero-grid">
     <div>
       <span class="ov rv">Automatisation &amp; agents IA pour PME de services</span>
-      <h1 class="display split">Le travail, enfin <em>fluide.</em></h1>
+      <h1 class="display split">Vos processus, enfin <em>fluides.</em></h1>
       <p class="lead rv d2">Kiziwa conçoit, déploie et fait tourner les automatisations qui répondent à vos prospects en moins d'une minute, rangent vos demandes et libèrent vos équipes des tâches répétitives.</p>
       <div class="cta-row rv d3">
         <a class="btn btn-p" href="#contact">Réserver un diagnostic gratuit
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="btn btn-g" href="#demo">Voir LeadFlow en action</a>
+        <a class="btn btn-g btn-work" href="#realisations"><span class="pulse" aria-hidden="true"></span>Voir ce que nous avons construit</a>
       </div>
       <div class="live rv d4" aria-live="off">
         <span class="dot" aria-hidden="true"></span><b>AUTOMATISÉ</b>
@@ -222,36 +221,33 @@
 </section>
 
 <!-- Réalisations -->
-<section class="sec" id="realisations" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="sec-head">
+<section class="journey" id="realisations" aria-label="Nos réalisations">
+  <div class="j-sticky">
+    <div class="wrap j-head">
       <div>
-        <span class="ov rv">Réalisations</span>
-        <h2 class="h2 split">Des systèmes qui tournent, pas des <em>promesses.</em></h2>
+        <span class="ov rv">Nos réalisations</span>
+        <h2 class="h2 split">Ce que nous avons déjà <em>construit.</em></h2>
       </div>
-      <p class="lead rv d2">Les workflows et agents IA conçus par notre équipe, du plus complet au plus simple. Chaque fiche dit à quoi sert le système, comment il fonctionne et son statut réel.</p>
+      <div class="j-side rv d2">
+        <p>Un projet après l'autre, du plus complet au plus simple. Faites défiler : chaque système s'anime sous vos yeux.</p>
+        <a class="btn btn-p" href="realisations.html">Voir les 20 réalisations
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+      </div>
     </div>
+    <div class="j-view"><div class="j-track" id="jTrack" tabindex="0" aria-label="Réalisations, l'une après l'autre"></div></div>
+    <div class="wrap j-line"><div class="j-rail"><i></i></div><ol id="jSteps"></ol></div>
   </div>
-  <div class="rail" id="workRail" tabindex="0" aria-label="Réalisations, faites défiler horizontalement"></div>
+</section>
+
+<section class="sec" style="padding-top:110px">
   <div class="wrap">
-    <div class="rail-ctl">
-      <div class="arrows">
-        <button type="button" data-dir="-1" aria-label="Réalisation précédente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
-        <button type="button" data-dir="1" aria-label="Réalisation suivante"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
-      </div>
-      <div class="prog"><i></i></div>
-      <span class="count">01 / 08</span>
-    </div>
-    <div class="work-cta"><a class="btn btn-g" href="realisations.html">Voir les 20 réalisations
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-    <div class="stats" style="margin-top:120px">
-      <div class="stat rv"><b><span data-count="20">20</span><small>+</small></b><span>automatisations et agents IA conçus par l'équipe</span></div>
-      <div class="stat rv d1"><b><span data-count="5">5</span></b><span>prix et distinctions en IA et en innovation</span></div>
-      <div class="stat rv d2"><b><span data-count="4">4</span></b><span>associés : IA, automatisation, logiciel, gestion de projet</span></div>
+    <div class="stats">
+      <div class="stat rv"><b><span data-count="20">20</span><small>+</small></b><span>automatisations, agents IA et produits livrés</span></div>
+      <div class="stat rv d1"><b><span data-count="13">13</span></b><span>automatisations et agents IA, des ventes à l'administratif</span></div>
+      <div class="stat rv d2"><b>&lt; 1<small>min</small></b><span>pour répondre à un prospect avec LeadFlow</span></div>
       <div class="stat rv d3"><b><span data-count="30">30</span><small>j</small></b><span>pour un pilote mesuré, avec un objectif écrit et garanti</span></div>
     </div>
   </div>
-  <div style="height:150px"></div>
 </section>
 
 <!-- Méthode -->
@@ -275,39 +271,6 @@
       <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
       <div><h3>Notre garantie pilote</h3><p>Si l'objectif fixé ensemble n'est pas atteint à la fin des 30 jours, nous continuons sans frais jusqu'à ce qu'il le soit. L'objectif est écrit avant le démarrage, avec une mesure de départ. La garantie porte sur notre travail, pas sur vos ventes : elle est donc tenable.</p></div>
     </div>
-  </div>
-</section>
-
-<!-- Équipe -->
-<section class="sec" id="equipe">
-  <div class="wrap">
-    <div class="sec-head">
-      <div>
-        <span class="ov rv">L'équipe</span>
-        <h2 class="h2 split">Quatre associés. Une seule <em>exigence.</em></h2>
-      </div>
-      <p class="lead rv d2">Ingénierie IA, automatisation, développement logiciel et gestion de projet : les compétences d'une agence complète, avec des interlocuteurs qui connaissent votre dossier.</p>
-    </div>
-    <div class="team">
-      <article class="member spot rv"><div class="avatar" aria-hidden="true">PK</div><h3>Paul Kombetto</h3><div class="role">IA appliquée &amp; formation</div><p>Ingénieur en systèmes embarqués et IoT, consultant-formateur en IA. Il relie la stratégie au terrain et forme les équipes à l'usage de l'IA.</p><div class="tags"><span>Claude</span><span>Make</span><span>RAG</span><span>Formation</span></div></article>
-      <article class="member spot rv d1"><div class="avatar" aria-hidden="true">GD</div><h3>Gaspard Dossou</h3><div class="role">Gestion de projet &amp; automatisation</div><p>Chef de projet digital. Il mène les projets de l'idée au lancement et construit les workflows de support client, de prospection et de gestion des e-mails.</p><div class="tags"><span>n8n</span><span>Make</span><span>Product management</span></div></article>
-      <article class="member spot rv d2"><div class="avatar" aria-hidden="true">GK</div><h3>Georges Somboro Korogone</h3><div class="role">Architecture logicielle &amp; IA</div><p>Développeur full stack et mathématicien appliqué. Applications web, mobiles et de bureau, intégration de modèles de langage, RAG et agents.</p><div class="tags"><span>Next.js</span><span>Flutter</span><span>Supabase</span><span>LLM</span></div></article>
-      <article class="member spot rv d3"><div class="avatar" aria-hidden="true">SG</div><h3>Sabi Gonnaguian</h3><div class="role">Agents IA &amp; WhatsApp</div><p>Spécialiste n8n et des agents conversationnels sur WhatsApp Business : qualification de prospects, vente, prise de rendez-vous.</p><div class="tags"><span>n8n</span><span>WhatsApp API</span><span>RAG</span></div></article>
-    </div>
-  </div>
-  <div class="awards rv" aria-label="Distinctions">
-    <div class="marquee"><div class="marquee-track">
-      <div class="award"><b>3<sup>e</sup> prix</b><span>Benin Multimodal AI Hackathon 2024</span></div>
-      <div class="award"><b>1<sup>er</sup> prix</b><span>Challenge JIJ 2026 · Bâtisseur 229</span></div>
-      <div class="award"><b>Finaliste</b><span>Falling Walls Lab 2025, recherche appliquée</span></div>
-      <div class="award"><b>2<sup>e</sup> prix</b><span>Concours de programmation DICDAY 2024</span></div>
-      <div class="award"><b>Top 10</b><span>École d'été sur l'IA (EEIA) 2024</span></div>
-      <div class="award" aria-hidden="true"><b>3<sup>e</sup> prix</b><span>Benin Multimodal AI Hackathon 2024</span></div>
-      <div class="award" aria-hidden="true"><b>1<sup>er</sup> prix</b><span>Challenge JIJ 2026 · Bâtisseur 229</span></div>
-      <div class="award" aria-hidden="true"><b>Finaliste</b><span>Falling Walls Lab 2025, recherche appliquée</span></div>
-      <div class="award" aria-hidden="true"><b>2<sup>e</sup> prix</b><span>Concours de programmation DICDAY 2024</span></div>
-      <div class="award" aria-hidden="true"><b>Top 10</b><span>École d'été sur l'IA (EEIA) 2024</span></div>
-    </div></div>
   </div>
 </section>
 
@@ -403,7 +366,7 @@
       <button class="icon-btn" type="button" data-step="1" aria-label="Réalisation suivante"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
       <button class="icon-btn modal-close" type="button" aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
     <div class="panel-body"></div>
-    <div class="panel-cta"><span class="by" id="mWho"></span><a class="btn btn-p" href="index.html#contact">Un besoin similaire ? Parlons-en
+    <div class="panel-cta"><a class="by" id="mAll" href="realisations.html">Toutes les réalisations</a><a class="btn btn-p" href="index.html#contact">Un besoin similaire ? Parlons-en
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
   </div>
 </div>
@@ -411,9 +374,9 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><img src="assets/img/logo-dark.webp" alt="Kiziwa" width="420" height="121" loading="lazy"><p>Automatisations et agents IA pour les PME de services. Nous les concevons, les déployons et les faisons tourner.</p></div>
+      <div><img src="assets/img/logo-dark.webp" alt="Kiziwa" width="760" height="200" loading="lazy"><p>Automatisations et agents IA pour les PME de services. Nous les concevons, les déployons et les faisons tourner.</p></div>
       <div><h4>Offres</h4><ul><li><a href="#offres">LeadFlow</a></li><li><a href="#offres">ClientFlow</a></li><li><a href="#offres">AdminFlow</a></li><li><a href="#methode">FlowCare</a></li></ul></div>
-      <div><h4>Agence</h4><ul><li><a href="realisations.html">Réalisations</a></li><li><a href="#metiers">Votre métier</a></li><li><a href="#equipe">Équipe</a></li><li><a href="#faq">Questions fréquentes</a></li></ul></div>
+      <div><h4>Agence</h4><ul><li><a href="realisations.html">Réalisations</a></li><li><a href="#metiers">Votre métier</a></li><li><a href="#methode">Méthode</a></li><li><a href="#faq">Questions fréquentes</a></li></ul></div>
       <div><h4>Contact</h4><ul><li><a href="#contact">Diagnostic gratuit</a></li><li><a href="mailto:contact@kiziwa.com">contact@kiziwa.com</a></li></ul></div>
     </div>
     <div class="foot-big" aria-hidden="true">Make work <em>flow.</em></div>

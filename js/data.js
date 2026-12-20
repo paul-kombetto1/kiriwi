@@ -14,7 +14,7 @@ window.KZ_CATS = {
 };
 window.KZ_PROJECTS = [
   {
-    id: 'agent-commercial-whatsapp', tier: 'auto', cat: 'ventes', featured: 1, big: true,
+    id: 'agent-commercial-whatsapp', name: 'Agent commercial WhatsApp', tier: 'auto', cat: 'ventes', featured: 1, big: true,
     sector: 'Commerce · WhatsApp', status: ['demo'], who: 'Sabi',
     title: 'Agent commercial IA sur WhatsApp',
     pitch: 'Un vendeur qui répond à chaque message, de jour comme de nuit : il comprend un texte, un audio ou une photo, trouve le bon produit et propose la suite.',
@@ -30,7 +30,7 @@ window.KZ_PROJECTS = [
     tools: ['n8n', 'WhatsApp Business API', 'Supabase', 'NocoDB', 'GPT-4o mini', 'Gemini', 'Deepgram', 'Cloudinary']
   },
   {
-    id: 'qualification-immobilier', tier: 'auto', cat: 'ventes', featured: 2,
+    id: 'qualification-immobilier', name: 'Agent de qualification immobilière', tier: 'auto', cat: 'ventes', featured: 2,
     sector: 'Immobilier · WhatsApp', status: ['demo'], who: 'Sabi',
     title: 'Qualification et matching de prospects immobiliers',
     pitch: 'Chaque acheteur ou locataire est qualifié en conversation, puis reçoit les biens qui correspondent à ses critères.',
@@ -46,7 +46,7 @@ window.KZ_PROJECTS = [
     tools: ['n8n', 'WhatsApp Business API', 'NocoDB', 'Cloudinary', 'OpenAI']
   },
   {
-    id: 'relances-make-claude', tier: 'auto', cat: 'ventes', featured: 3,
+    id: 'relances-make-claude', name: 'Assistant de relance commerciale', tier: 'auto', cat: 'ventes', featured: 3,
     sector: 'Suivi commercial · CRM', status: ['real'], who: 'Paul',
     title: 'Le point du matin : qui relancer, et avec quel message',
     pitch: "Chaque matin, l'IA passe le CRM en revue, dit quels prospects relancer et prépare les messages.",
@@ -62,7 +62,7 @@ window.KZ_PROJECTS = [
     tools: ['Make', 'Claude', 'CRM', 'E-mail']
   },
   {
-    id: 'base-connaissances-rag', tier: 'auto', cat: 'savoir', featured: 4,
+    id: 'base-connaissances-rag', name: 'Assistant des procédures internes', tier: 'auto', cat: 'savoir', featured: 4,
     sector: 'Connaissance interne', status: ['demo'], who: 'Sabi',
     title: 'Un assistant qui connaît toutes vos procédures',
     pitch: "Vos documents internes deviennent une base que l'on interroge en langage courant. L'agent répond en citant uniquement vos sources.",
@@ -78,7 +78,7 @@ window.KZ_PROJECTS = [
     tools: ['n8n', 'Supabase', 'Pinecone', 'OpenAI', 'Claude']
   },
   {
-    id: 'support-slack-linear', tier: 'auto', cat: 'client', featured: 5,
+    id: 'support-slack-linear', name: 'Support client automatisé', tier: 'auto', cat: 'client', featured: 5,
     sector: 'Support client', status: ['real'], who: 'Gaspard',
     title: 'Support client : du message au ticket, sans ressaisie',
     pitch: "Une demande d'aide postée dans Slack devient un ticket clair, résumé et priorisé, sans doublon.",
@@ -94,7 +94,7 @@ window.KZ_PROJECTS = [
     tools: ['n8n', 'Slack', 'Linear', 'OpenAI']
   },
   {
-    id: 'tri-emails', tier: 'auto', cat: 'admin', featured: 6,
+    id: 'tri-emails', name: 'Tri intelligent des e-mails', tier: 'auto', cat: 'admin', featured: 6,
     sector: 'Boîte de réception', status: ['prod'], who: 'Gaspard',
     title: 'Une boîte mail qui se trie et prépare ses réponses',
     pitch: "Chaque e-mail reçu est lu, classé et étiqueté. Un brouillon de réponse attend déjà dans la boîte.",
@@ -110,7 +110,7 @@ window.KZ_PROJECTS = [
     tools: ['n8n', 'Gmail', 'Gemini']
   },
   {
-    id: 'recrutement-slack', tier: 'auto', cat: 'admin', featured: 7,
+    id: 'recrutement-slack', name: 'Tri automatique des candidatures', tier: 'auto', cat: 'admin', featured: 7,
     sector: 'Recrutement · RH', status: ['demo'], who: 'Sabi',
     title: 'Tri des candidatures en un clic',
     pitch: "Chaque candidature arrive dans Slack avec deux boutons : approuver ou refuser. Le suivi se met à jour tout seul.",
@@ -126,7 +126,7 @@ window.KZ_PROJECTS = [
     tools: ['n8n', 'Tally', 'Gmail', 'Slack Block Kit', 'Google Sheets']
   },
   {
-    id: 'certificats-formation', tier: 'auto', cat: 'admin', featured: 8,
+    id: 'certificats-formation', name: 'Certificats de formation automatiques', tier: 'auto', cat: 'admin', featured: 8,
     sector: 'Formation · événements', status: ['real'], who: 'Paul',
     title: 'Évaluation remplie, certificat envoyé',
     pitch: "Dès qu'un participant remplit l'évaluation de la session, il reçoit son certificat à son nom, en PDF.",
@@ -142,7 +142,7 @@ window.KZ_PROJECTS = [
     tools: ['Zapier', 'Formulaire en ligne', 'Google Docs', 'E-mail']
   },
   {
-    id: 'rdv-validation', tier: 'auto', cat: 'client', featured: 9,
+    id: 'rdv-validation', name: 'Filtre des demandes de rendez-vous', tier: 'auto', cat: 'client', featured: 9,
     sector: 'Prise de rendez-vous', status: ['real'], who: 'Gaspard',
     title: 'Demandes de rendez-vous filtrées et validées',
     pitch: "L'IA vérifie que la demande est recevable, le responsable valide par e-mail, et le rendez-vous s'inscrit dans l'agenda.",
@@ -158,7 +158,7 @@ window.KZ_PROJECTS = [
     tools: ['n8n', 'OpenAI', 'Gmail', 'Google Agenda']
   },
   {
-    id: 'assistant-clinique', tier: 'auto', cat: 'client', featured: 10,
+    id: 'assistant-clinique', name: 'Assistant de rendez-vous santé', tier: 'auto', cat: 'client', featured: 10,
     sector: 'Santé · WhatsApp', status: ['demo'], who: 'Sabi',
     title: 'Assistant de rendez-vous sur WhatsApp',
     pitch: 'Les patients réservent leur créneau dans la conversation et reçoivent leurs rappels automatiquement.',
@@ -174,7 +174,7 @@ window.KZ_PROJECTS = [
     tools: ['n8n', 'WhatsApp Business API', 'Google Agenda']
   },
   {
-    id: 'qualification-make', tier: 'auto', cat: 'ventes', featured: 11,
+    id: 'qualification-make', name: 'Notation des nouveaux prospects', tier: 'auto', cat: 'ventes', featured: 11,
     sector: 'Qualification de prospects', status: ['real'], who: 'Gaspard',
     title: 'Chaque nouveau prospect noté, puis la bonne séquence',
     pitch: "L'IA attribue un score à chaque prospect et déclenche la séquence d'e-mails adaptée à son niveau d'intérêt.",
@@ -190,7 +190,7 @@ window.KZ_PROJECTS = [
     tools: ['Make', 'n8n', 'Google Sheets', 'Gemini', 'Gmail']
   },
   {
-    id: 'crm-statut', tier: 'auto', cat: 'ventes', featured: 12,
+    id: 'crm-statut', name: 'CRM qui se met à jour seul', tier: 'auto', cat: 'ventes', featured: 12,
     sector: 'CRM', status: ['real'], who: 'Paul',
     title: 'Un prospect répond, sa fiche se met à jour',
     pitch: 'Le pipeline reste fiable en temps réel : aucune réponse ne passe à travers.',
@@ -206,7 +206,7 @@ window.KZ_PROJECTS = [
     tools: ['Zapier', 'CRM', 'E-mail']
   },
   {
-    id: 'contenu-ia', tier: 'auto', cat: 'admin', featured: 13,
+    id: 'contenu-ia', name: 'Rédaction de contenus par l’IA', tier: 'auto', cat: 'admin', featured: 13,
     sector: 'Marketing', status: ['real'], who: 'Gaspard',
     title: "Des idées au document rédigé, toutes les 15 minutes",
     pitch: "Une idée ajoutée au tableau devient un brouillon rédigé dans Google Docs, et le suivi se met à jour.",
@@ -224,7 +224,7 @@ window.KZ_PROJECTS = [
 
   /* ---- IA appliquée & recherche ---- */
   {
-    id: 'doublage-fon-yoruba', tier: 'ia', cat: 'savoir', featured: 20,
+    id: 'doublage-fon-yoruba', name: 'Doublage IA en fon et en yoruba', tier: 'ia', cat: 'savoir', featured: 20,
     sector: 'IA multimodale · parole', status: ['prime'], who: 'Paul',
     award: '3e prix · Benin Multimodal AI Hackathon 2024',
     title: 'Doublage automatique de vidéos en fon et en yoruba',
@@ -240,7 +240,7 @@ window.KZ_PROJECTS = [
     tools: ['IA multimodale', 'Traitement de la parole', 'Python']
   },
   {
-    id: 'assistant-services-publics', tier: 'ia', cat: 'savoir', featured: 21,
+    id: 'assistant-services-publics', name: 'Assistant des démarches administratives', tier: 'ia', cat: 'savoir', featured: 21,
     sector: 'RAG · services publics', status: ['real'], who: 'Paul',
     title: 'Assistant IA pour les démarches administratives',
     pitch: "L'assistant cherche les passages utiles dans la documentation officielle, puis rédige une réponse à partir de ces sources.",
@@ -256,7 +256,7 @@ window.KZ_PROJECTS = [
     tools: ['RAG', 'LLM', 'Pipeline de données']
   },
   {
-    id: 'exalab', tier: 'ia', cat: 'savoir', featured: 22,
+    id: 'exalab', name: 'ExaLab', tier: 'ia', cat: 'savoir', featured: 22,
     sector: 'EdTech · IA générative', status: ['wip'], who: 'Georges',
     title: 'ExaLab : préparation aux examens assistée par l’IA',
     pitch: 'Une application de révision avec un assistant conversationnel en temps réel et un éditeur de formules mathématiques.',
@@ -272,7 +272,7 @@ window.KZ_PROJECTS = [
     tools: ['Flutter', 'Gemini', 'Supabase', 'LaTeX']
   },
   {
-    id: 'fast-latent-basis', tier: 'ia', cat: 'savoir', featured: 23,
+    id: 'fast-latent-basis', name: 'Fast Latent Basis', tier: 'ia', cat: 'savoir', featured: 23,
     sector: 'Recherche appliquée', status: ['prime'], who: 'Georges',
     award: 'Finaliste · Falling Walls Lab 2025',
     title: 'Accélérer les modèles de génération d’images',
@@ -289,7 +289,7 @@ window.KZ_PROJECTS = [
     tools: ['Python', 'TensorFlow', 'Algèbre linéaire']
   },
   {
-    id: 'maladies-plantes', tier: 'ia', cat: 'savoir', featured: 24,
+    id: 'maladies-plantes', name: 'Diagnostic des maladies des plantes', tier: 'ia', cat: 'savoir', featured: 24,
     sector: 'Vision par ordinateur', status: ['real'], who: 'Paul',
     title: "Reconnaître une maladie à partir d'une photo",
     pitch: 'Une application mobile qui identifie les maladies des plantes à partir d’une simple photo.',
@@ -306,7 +306,7 @@ window.KZ_PROJECTS = [
 
   /* ---- Produits sur mesure ---- */
   {
-    id: 'yonwa', tier: 'produit', cat: 'produit', featured: 30, big: true,
+    id: 'yonwa', name: 'Yonwa', tier: 'produit', cat: 'produit', featured: 30, big: true,
     sector: 'Plateforme · tourisme et culture', status: ['real'], who: 'Gaspard et Georges',
     title: 'Yonwa : une plateforme testée par 275 utilisateurs',
     pitch: 'Une plateforme qui met en relation artisans et visiteurs, menée de l’idée au prototype testé avec une équipe de cinq personnes.',
@@ -322,7 +322,7 @@ window.KZ_PROJECTS = [
     tools: ['Flutter', 'Web', 'Gestion de projet']
   },
   {
-    id: 'evalia', tier: 'produit', cat: 'produit', featured: 31,
+    id: 'evalia', name: 'Evalia', tier: 'produit', cat: 'produit', featured: 31,
     sector: 'Éducation · mobile et desktop', status: ['wip'], who: 'Georges',
     title: 'Evalia : évaluation numérique des étudiants',
     pitch: 'Une application d’évaluation disponible sur mobile et sur ordinateur, qui fonctionne même avec une connexion limitée.',
