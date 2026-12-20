@@ -337,3 +337,95 @@ window.KZ_PROJECTS = [
     tools: ['Flutter', 'Electron', 'Supabase']
   }
 ];
+
+/* Votre métier : trois flux types par métier, présentés dans l'explorateur de l'accueil.
+   proof = réalisation de l'équipe qui s'en approche (ouvre sa fiche). */
+window.KZ_METIERS = [
+  {
+    id: 'recrutement', label: 'Cabinet de recrutement',
+    flows: [
+      {
+        offer: 'AdminFlow', name: 'Le tri des candidatures',
+        title: 'Chaque CV lu, résumé et noté avant que vous ne l’ouvriez.',
+        chain: ['CV reçu', '*Lecture IA', 'Score du profil', 'Slack', 'Réponse'],
+        before: 'Chaque CV est ouvert, lu, recopié dans un tableau, puis le candidat attend sa réponse.',
+        after: 'Le recruteur reçoit un résumé et un score. Il approuve ou refuse d’un clic, le candidat est prévenu.',
+        proof: 'recrutement-slack'
+      },
+      {
+        offer: 'LeadFlow', name: 'Les demandes des entreprises',
+        title: 'Une entreprise cherche un profil : elle a votre réponse en une minute.',
+        chain: ['Demande client', '*Qualification', 'CRM', 'Réponse', 'Rendez-vous'],
+        before: 'La demande attend dans la boîte générale jusqu’au lendemain, parfois plus.',
+        after: 'Le besoin est qualifié, la fiche créée et une réponse personnalisée part avec un lien de rendez-vous.',
+        proof: 'qualification-immobilier'
+      },
+      {
+        offer: 'ClientFlow', name: 'L’intégration du candidat placé',
+        title: 'Contrat signé : pièces, rappels et dossier se gèrent seuls.',
+        chain: ['Contrat signé', 'Bienvenue', 'Pièces', 'Dossier', 'Rappels'],
+        before: 'Les pièces du candidat et du client se réclament en une dizaine d’e-mails.',
+        after: 'Chacun reçoit la liste de ses pièces, les relances partent seules et le dossier se complète.',
+        proof: null
+      }
+    ]
+  },
+  {
+    id: 'formation', label: 'Organisme de formation',
+    flows: [
+      {
+        offer: 'AdminFlow', name: 'Évaluations et certificats',
+        title: 'Fin de session : évaluations collectées, certificats envoyés.',
+        chain: ['Fin de session', 'Évaluation', 'Certificat PDF', 'E-mail', 'Suivi qualité'],
+        before: 'Les certificats se remplissent un par un et les évaluations se relancent sans fin.',
+        after: 'Chaque participant qui répond reçoit son certificat, et ses réponses alimentent vos indicateurs qualité.',
+        proof: 'certificats-formation'
+      },
+      {
+        offer: 'LeadFlow', name: 'Les demandes de devis',
+        title: 'Une demande de formation reçue le soir, traitée avant le matin.',
+        chain: ['Demande de devis', '*Qualification', 'CRM', 'Réponse', 'Rendez-vous'],
+        before: 'Le devis part trois jours plus tard, quand le responsable trouve le temps.',
+        after: 'Une première réponse part en une minute et le responsable reçoit un résumé prêt à chiffrer.',
+        proof: 'qualification-make'
+      },
+      {
+        offer: 'ClientFlow', name: 'Les inscriptions',
+        title: 'Chaque inscrit reçoit sa convocation, ses documents et un rappel.',
+        chain: ['Inscription', 'Dossier', 'Convocation', 'Rappel J-1', 'Présence'],
+        before: 'Chaque convocation se prépare et s’envoie à la main, participant par participant.',
+        after: 'Convocation et documents partent dès l’inscription, puis un rappel la veille de la session.',
+        proof: null
+      }
+    ]
+  },
+  {
+    id: 'conseil', label: 'Cabinet de conseil',
+    flows: [
+      {
+        offer: 'LeadFlow', name: 'Les nouveaux prospects',
+        title: 'Chaque prospect qualifié et recontacté dans la minute, même le soir.',
+        chain: ['Formulaire', '*Qualification', 'CRM', 'Réponse', 'Rendez-vous'],
+        before: 'Les demandes arrivent par trois canaux et on y répond quand on peut.',
+        after: 'Tout arrive au même endroit, chaque prospect reçoit une réponse adaptée et le bon associé est prévenu.',
+        proof: 'agent-commercial-whatsapp'
+      },
+      {
+        offer: 'LeadFlow', name: 'Les relances du matin',
+        title: 'Chaque matin, la liste des prospects à relancer, messages rédigés.',
+        chain: ['Chaque matin', 'CRM', '*Analyse IA', 'Messages', 'Relances'],
+        before: 'Les relances dépendent de la mémoire de chacun, et des opportunités refroidissent.',
+        after: 'L’IA relit chaque historique, dit qui relancer et prépare le message. Vous validez.',
+        proof: 'relances-make-claude'
+      },
+      {
+        offer: 'AdminFlow', name: 'Factures et échéances',
+        title: 'Factures lues, vérifiées et classées, échéances rappelées.',
+        chain: ['Pièce reçue', '*Extraction IA', 'Contrôle', 'Comptabilité', 'Échéances'],
+        before: 'Les factures s’accumulent dans la boîte mail et se ressaisissent en fin de mois.',
+        after: 'Chaque pièce est lue, ses montants extraits et contrôlés, puis transmise. Les échéances sont rappelées.',
+        proof: 'tri-emails'
+      }
+    ]
+  }
+];

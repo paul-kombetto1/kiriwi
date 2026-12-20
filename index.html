@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kiziwa — Automatisation et agents IA pour les PME de services</title>
 <meta name="description" content="Kiziwa conçoit, déploie et fait tourner des automatisations et des agents IA pour les cabinets de conseil, de recrutement et les organismes de formation : prospects traités en moins d'une minute, moins de tâches répétitives.">
-<meta name="theme-color" content="#165DFF">
+<meta name="theme-color" content="#090B14">
 <link rel="canonical" href="https://paul-kombetto1.github.io/kiziwa/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
@@ -20,7 +20,8 @@
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@0;1&family=Sora:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..700&family=Instrument+Serif:ital@0;1&family=Sora:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="assets/img/sym.webp">
 <link rel="stylesheet" href="css/style.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Kiziwa","url":"https://paul-kombetto1.github.io/kiziwa/","logo":"https://paul-kombetto1.github.io/kiziwa/assets/img/apple-touch-icon.png","description":"Automatisation des processus et agents IA pour les PME de services B2B.","slogan":"Make work flow.","areaServed":["BE","CH","LU","FR"],"email":"contact@kiziwa.com"}
@@ -28,12 +29,14 @@
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
+<div class="progress" aria-hidden="true"></div>
 
 <header class="nav">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="Kiziwa, accueil"><img src="assets/img/logo.webp" alt="Kiziwa" width="220" height="53"></a>
+    <a class="brand" href="index.html" aria-label="Kiziwa, accueil"><img src="assets/img/logo-dark.webp" alt="Kiziwa" width="420" height="121"></a>
     <nav class="menu" aria-label="Navigation principale">
       <a href="#offres">Offres</a>
+      <a href="#metiers">Votre métier</a>
       <a href="realisations.html">Réalisations</a>
       <a href="#methode">Méthode</a>
       <a href="#equipe">Équipe</a>
@@ -49,120 +52,130 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <span class="ov">Automatisation &amp; agents IA pour PME de services</span>
-      <h1 class="display">Le travail, enfin <em>fluide.</em></h1>
-      <p class="lead">Kiziwa conçoit, déploie et fait tourner les automatisations qui répondent à vos prospects en moins d'une minute, rangent vos demandes et libèrent vos équipes des tâches répétitives.</p>
-      <div class="cta-row">
+      <span class="ov rv">Automatisation &amp; agents IA pour PME de services</span>
+      <h1 class="display split">Le travail, enfin <em>fluide.</em></h1>
+      <p class="lead rv d2">Kiziwa conçoit, déploie et fait tourner les automatisations qui répondent à vos prospects en moins d'une minute, rangent vos demandes et libèrent vos équipes des tâches répétitives.</p>
+      <div class="cta-row rv d3">
         <a class="btn btn-p" href="#contact">Réserver un diagnostic gratuit
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn btn-g" href="#demo">Voir LeadFlow en action</a>
       </div>
-      <div class="reassure">
-        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>30 minutes, sans engagement</span>
-        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Pilote de 30 jours garanti</span>
-        <span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Vos outils actuels conservés</span>
+      <div class="live rv d4" aria-live="off">
+        <span class="dot" aria-hidden="true"></span><b>AUTOMATISÉ</b>
+        <span class="ticker" id="ticker"><span>Un prospect reçoit sa réponse en 18 secondes</span></span>
       </div>
     </div>
-    <div class="flow-vis" id="flowVis"></div>
+    <div class="lake rv d2" id="lake" role="img" aria-label="Des demandes dispersées (e-mails, formulaires, WhatsApp, candidatures, factures, devis) se rejoignent dans Kiziwa et en ressortent organisées : prospect qualifié, CRM à jour, réponse en moins d’une minute.">
+      <div class="lake-core" aria-hidden="true"><span class="ring"></span><span class="ring"></span><span class="ring"></span><img src="assets/img/sym.webp" alt="" width="960" height="659"></div>
+    </div>
   </div>
+  <a class="scroll-cue" href="#constat" aria-label="Descendre"><span>DÉFILER</span><i></i></a>
 </section>
 
-<!-- Outils -->
-<div class="tools" aria-label="Outils maîtrisés">
-  <p>Nous branchons l'IA sur les outils que vous utilisez déjà</p>
-  <div class="marquee"><div class="marquee-track">
+<!-- Défilés -->
+<div class="band" aria-label="Ce que nous automatisons et les outils que nous branchons">
+  <p>Tout ce qui arrive en vrac, nous le faisons couler dans un seul flux</p>
+  <div class="marquee words" aria-hidden="true"><div class="marquee-track">
+    <span>Prospects</span><span>Candidatures</span><span>Devis</span><span>Factures</span><span>Inscriptions</span><span>Rendez-vous</span><span>Relances</span><span>Tickets</span>
+    <span>Prospects</span><span>Candidatures</span><span>Devis</span><span>Factures</span><span>Inscriptions</span><span>Rendez-vous</span><span>Relances</span><span>Tickets</span>
+  </div></div>
+  <div class="marquee tools rev"><div class="marquee-track">
     <span>n8n</span><span>Make</span><span>Zapier</span><span>OpenAI</span><span>Claude</span><span>Gemini</span><span>WhatsApp Business</span><span>HubSpot</span><span>Google Workspace</span><span>Microsoft 365</span><span>Slack</span><span>Supabase</span><span>Airtable</span><span>Notion</span>
     <span aria-hidden="true">n8n</span><span aria-hidden="true">Make</span><span aria-hidden="true">Zapier</span><span aria-hidden="true">OpenAI</span><span aria-hidden="true">Claude</span><span aria-hidden="true">Gemini</span><span aria-hidden="true">WhatsApp Business</span><span aria-hidden="true">HubSpot</span><span aria-hidden="true">Google Workspace</span><span aria-hidden="true">Microsoft 365</span><span aria-hidden="true">Slack</span><span aria-hidden="true">Supabase</span><span aria-hidden="true">Airtable</span><span aria-hidden="true">Notion</span>
   </div></div>
 </div>
 
-<!-- Problèmes -->
-<section class="sec">
+<!-- Constat -->
+<section class="sec" id="constat">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <span class="ov rv">Le constat</span>
-        <h2 class="h2 rv d1">Votre équipe est douée. <em>Ses journées</em> sont remplies d'autre chose.</h2>
+        <h2 class="h2 split">Votre équipe est douée. Ses journées sont remplies d'<em>autre chose.</em></h2>
       </div>
       <p class="lead rv d2">Dans un cabinet de conseil, de recrutement ou un organisme de formation, la valeur se crée en rendez-vous et en missions. Pourtant, une part du temps file dans le tri, la ressaisie et les relances.</p>
     </div>
     <div class="pains">
       <article class="pain rv">
         <span class="n">01</span>
-        <h3 class="h3">Des prospects qui attendent</h3>
-        <p>Une demande arrive le soir, on y répond le lendemain. Entre-temps, le prospect a contacté un concurrent.</p>
+        <div><h3>Des prospects qui attendent</h3><p>Une demande arrive le soir, on y répond le lendemain. Entre-temps, le prospect a contacté un concurrent.</p></div>
         <div class="q">« On a rappelé trois jours après. Il avait déjà signé ailleurs. »</div>
       </article>
-      <article class="pain rv d1">
+      <article class="pain rv">
         <span class="n">02</span>
-        <h3 class="h3">Des demandes éparpillées</h3>
-        <p>E-mails, formulaires, WhatsApp, messages internes : personne n'a la vue d'ensemble et des demandes passent entre les mailles.</p>
+        <div><h3>Des demandes éparpillées</h3><p>E-mails, formulaires, WhatsApp, messages internes : personne n'a la vue d'ensemble et des demandes passent entre les mailles.</p></div>
         <div class="q">« Qui devait répondre à ce client ? »</div>
       </article>
-      <article class="pain rv d2">
+      <article class="pain rv">
         <span class="n">03</span>
-        <h3 class="h3">De l'administratif sans fin</h3>
-        <p>Copier des informations d'un outil à l'autre, préparer les documents, relancer les pièces manquantes : des heures chaque semaine.</p>
+        <div><h3>De l'administratif sans fin</h3><p>Copier des informations d'un outil à l'autre, préparer les documents, relancer les pièces manquantes : des heures chaque semaine.</p></div>
         <div class="q">« Je passe mes vendredis dans les tableurs. »</div>
       </article>
     </div>
-    <p class="source rv">Une étude publiée par la Harvard Business Review a montré que les entreprises qui recontactent un prospect dans l'heure ont près de 7 fois plus de chances de le qualifier que celles qui attendent davantage. <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">Source : HBR, « The Short Life of Online Sales Leads »</a>. Les citations ci-dessus sont des situations types, pas des témoignages clients.</p>
+    <div class="proof rv">
+      <div class="big"><span data-count="7">7</span><small>×</small></div>
+      <div>
+        <h3>Plus de chances de qualifier un prospect recontacté dans l'heure.</h3>
+        <p>Une étude publiée par la Harvard Business Review a montré que les entreprises qui recontactent un prospect dans l'heure ont près de 7 fois plus de chances de le qualifier que celles qui attendent davantage. C'est le problème que LeadFlow règle en premier.</p>
+        <p class="src">Source : <a href="https://hbr.org/2011/03/the-short-life-of-online-sales-leads" target="_blank" rel="noopener">HBR, « The Short Life of Online Sales Leads »</a>. Les citations ci-dessus sont des situations types, pas des témoignages clients.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- Offres -->
-<section class="sec soft" id="offres">
+<section class="sec marine" id="offres">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <span class="ov rv">Nos offres</span>
-        <h2 class="h2 rv d1">Trois flux à fluidifier. <em>Un seul</em> partenaire pour les faire tourner.</h2>
+        <h2 class="h2 split">Trois flux à fluidifier. Un seul partenaire pour les faire <em>tourner.</em></h2>
       </div>
       <p class="lead rv d2">Nous ne vendons pas un outil. Nous partons d'un point de friction précis, nous le mesurons, puis nous l'automatisons, avec l'IA là où elle apporte vraiment quelque chose.</p>
     </div>
     <div class="offers">
-      <article class="offer main rv">
+      <article class="offer main spot rv">
+        <div class="side-l">
         <span class="tag">Offre phare</span>
-        <h3>Kiziwa <span>LeadFlow</span></h3>
+        <h3>Lead<span>Flow</span></h3>
         <div class="for">Pour les cabinets de conseil, de recrutement et les organismes de formation</div>
         <p>Chaque demande entrante est enregistrée, qualifiée et reçoit une réponse personnalisée, puis arrive chez le bon commercial avec un résumé.</p>
         <ul>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Toutes les demandes réunies : formulaires, e-mails, WhatsApp</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Fiche créée dans votre CRM, qualification assistée par l'IA</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Réponse, prise de rendez-vous et relances automatiques</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Tableau de bord : délais de réponse, pipeline, rendez-vous</li>
+          <li>Toutes les demandes réunies : formulaires, e-mails, WhatsApp</li>
+          <li>Fiche créée dans votre CRM, qualification assistée par l'IA</li>
+          <li>Réponse, prise de rendez-vous et relances automatiques</li>
+          <li>Tableau de bord : délais de réponse, pipeline, rendez-vous</li>
         </ul>
-        <div class="kpi"><b>&lt; 1 minute</b>délai de première réponse visé, de jour comme de nuit</div>
+        </div>
+        <div class="side-r"><span class="flow-cap">Le flux LeadFlow, étape par étape</span><div class="pipe-box" data-chain="Demande|*Qualification|CRM|Réponse|Rendez-vous"></div><div class="kpi"><b>&lt; 1 min</b><span>délai de première réponse visé, de jour comme de nuit</span></div></div>
       </article>
-      <article class="offer rv d1">
+      <article class="offer spot rv d1">
         <span class="tag">Après la signature</span>
-        <h3>Kiziwa <span>ClientFlow</span></h3>
+        <h3>Client<span>Flow</span></h3>
         <div class="for">L'accueil de chaque nouveau client</div>
         <p>Dès qu'un contrat est signé, l'accueil se déroule tout seul et votre équipe démarre la mission sans courir après les informations.</p>
         <ul>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Message de bienvenue et prochaines étapes</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Collecte guidée des documents</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Dossier, tâches et rappels créés</li>
+          <li>Message de bienvenue et prochaines étapes</li>
+          <li>Collecte guidée des documents</li>
+          <li>Dossier, tâches et rappels créés</li>
         </ul>
-        <div class="kpi"><b>Des missions</b>qui démarrent plus vite, sans oubli</div>
       </article>
-      <article class="offer rv d2">
+      <article class="offer spot rv d2">
         <span class="tag">Au quotidien</span>
-        <h3>Kiziwa <span>AdminFlow</span></h3>
+        <h3>Admin<span>Flow</span></h3>
         <div class="for">Documents, factures et échéances</div>
         <p>Les documents reçus sont classés, les informations utiles extraites et transmises au bon outil, les échéances suivies.</p>
         <ul>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Classement et extraction automatiques</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Contrôles et données manquantes signalées</li>
-          <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>Rappels d'échéances et rapports</li>
+          <li>Classement et extraction automatiques</li>
+          <li>Contrôles et données manquantes signalées</li>
+          <li>Rappels d'échéances et rapports</li>
         </ul>
-        <div class="kpi"><b>Moins de ressaisies</b>et plus aucune échéance oubliée</div>
       </article>
-    </div>
-    <div class="care rv">
-      <h3>Flow<span>Care</span></h3>
-      <p>Une automatisation n'est utile que si elle tourne tous les jours. Avec FlowCare, nous surveillons vos workflows, corrigeons les incidents, les adaptons quand vos outils changent et vous envoyons chaque mois un rapport clair. Un interlocuteur dédié, des délais de réponse engagés.</p>
-      <a class="btn btn-w" href="#methode">Comment ça marche</a>
+      <div class="care rv">
+        <div><span class="status"><i></i>Surveillance active</span><h3>FlowCare</h3></div>
+        <p>Une automatisation n'est utile que si elle tourne tous les jours. Avec FlowCare, nous surveillons vos workflows, corrigeons les incidents, les adaptons quand vos outils changent et vous envoyons chaque mois un rapport clair. Un interlocuteur dédié, des délais de réponse engagés.</p>
+        <a class="btn btn-w" href="#methode">Comment ça marche</a>
+      </div>
     </div>
   </div>
 </section>
@@ -170,109 +183,97 @@
 <!-- Démonstration -->
 <section class="sec" id="demo">
   <div class="wrap demo">
-    <div class="demo-copy">
+    <div>
       <span class="ov rv">LeadFlow en action</span>
-      <h2 class="h2 rv d1">22 h 14. Une demande arrive. <em>18 secondes</em> plus tard, elle a sa réponse.</h2>
+      <h2 class="h2 split">22 h 14. Une demande arrive. 18 secondes plus tard, elle a sa <em>réponse.</em></h2>
       <p class="lead rv d2">Pendant que votre équipe dort, LeadFlow enregistre la demande, la qualifie, répond au prospect avec un lien pour réserver un créneau et prévient le bon commercial. Le lendemain matin, le rendez-vous est déjà dans l'agenda.</p>
       <p class="note rv d3"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 7v4M8 5h.01"/></svg>Simulation d'un scénario type. Les durées réelles dépendent de vos outils et de vos règles de qualification.</p>
     </div>
     <div class="console rv d1" id="leadDemo">
-      <div class="console-top"><div class="dots"><i></i><i></i><i></i></div><div class="clock"><span>22:14:00</span></div></div>
+      <div class="console-top"><div class="dots"><i></i><i></i><i></i></div><span class="name">LEADFLOW · EN DIRECT</span><div class="clock"><span>22:14:00</span></div></div>
+      <div class="bar"><i></i></div>
       <ol class="steps">
         <li class="step" data-s="3"><span class="t">22:14:03</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="12" height="10" rx="2"/><path d="M2 5l6 4 6-4"/></svg></span><div><b>Nouvelle demande reçue</b><span>Une directrice d'organisme de formation remplit votre formulaire de contact.</span></div></li>
         <li class="step" data-s="5"><span class="t">22:14:05</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="8" cy="6" r="3"/><path d="M2.5 14c.8-2.6 2.9-4 5.5-4s4.7 1.4 5.5 4"/></svg></span><div><b>Fiche créée dans le CRM</b><span>Coordonnées, source et message enregistrés, sans saisie.</span></div></li>
         <li class="step" data-s="9"><span class="t">22:14:09</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 1.5l1.6 4.2 4.4.3-3.4 2.8 1.1 4.3L8 10.7 4.3 13.1l1.1-4.3L2 6l4.4-.3z"/></svg></span><div><b>Qualifiée par l'IA</b><span>Besoin : préparation d'un audit qualité · Priorité haute.</span></div></li>
         <li class="step" data-s="18"><span class="t">22:14:18</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2L7 9M14 2l-4.5 12-2.5-5-5-2.5z"/></svg></span><div><b>Réponse personnalisée envoyée</b><span>Un message adapté à sa demande, avec un lien pour réserver un créneau.</span></div></li>
         <li class="step" data-s="19"><span class="t">22:14:19</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 11V7a4 4 0 018 0v4l1.5 1.5h-11zM6.5 14h3"/></svg></span><div><b>Commercial prévenu</b><span>Un résumé de la demande arrive sur son téléphone.</span></div></li>
-        <li class="step" data-s="0" data-clock="Le lendemain · 08:40"><span class="t">J+1</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg></span><div><b>Rendez-vous confirmé</b><span>Elle a choisi son créneau : l'agenda est à jour.</span></div></li>
+        <li class="step" data-s="0" data-clock="J+1 · 08:40"><span class="t">J+1</span><span class="ic"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="3" width="12" height="11" rx="2"/><path d="M2 6.5h12M5.5 1.5v3M10.5 1.5v3"/></svg></span><div><b>Rendez-vous confirmé</b><span>Elle a choisi son créneau : l'agenda est à jour.</span></div></li>
       </ol>
       <div class="console-foot"><div>Première réponse en <b id="demoTotal">—</b></div><button class="replay" type="button">↻ Rejouer</button></div>
     </div>
   </div>
 </section>
 
+<!-- Votre métier -->
+<section class="sec marine" id="metiers">
+  <div class="wrap">
+    <div class="sec-head c">
+      <span class="ov c rv">Votre métier</span>
+      <h2 class="h2 split">Choisissez votre métier. Regardez vos flux <em>tourner.</em></h2>
+      <p class="lead rv d2">Trois flux que nous automatisons chez des entreprises comme la vôtre, étape par étape, avec ce qui change pour votre équipe.</p>
+    </div>
+    <div class="tabs rv" role="tablist" aria-label="Choisir un métier" id="metTabs"></div>
+    <div class="explorer rv" id="explorer">
+      <div class="flows" role="tablist" aria-label="Choisir un flux" id="metFlows"></div>
+      <div class="stage" id="metStage" role="tabpanel" aria-live="polite"><div class="swap"></div></div>
+    </div>
+  </div>
+</section>
+
 <!-- Réalisations -->
-<section class="sec soft" id="realisations">
+<section class="sec" id="realisations" style="padding-bottom:0">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <span class="ov rv">Réalisations</span>
-        <h2 class="h2 rv d1">Des systèmes qui <em>tournent</em>, pas des promesses.</h2>
+        <h2 class="h2 split">Des systèmes qui tournent, pas des <em>promesses.</em></h2>
       </div>
-      <p class="lead rv d2">Une sélection des workflows et agents IA conçus par notre équipe. Chaque fiche indique honnêtement son statut : en production, réalisé ou démonstration.</p>
+      <p class="lead rv d2">Les workflows et agents IA conçus par notre équipe, du plus complet au plus simple. Chaque fiche dit à quoi sert le système, comment il fonctionne et son statut réel.</p>
     </div>
-    <div class="work-grid" id="workHome"></div>
+  </div>
+  <div class="rail" id="workRail" tabindex="0" aria-label="Réalisations, faites défiler horizontalement"></div>
+  <div class="wrap">
+    <div class="rail-ctl">
+      <div class="arrows">
+        <button type="button" data-dir="-1" aria-label="Réalisation précédente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+        <button type="button" data-dir="1" aria-label="Réalisation suivante"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="prog"><i></i></div>
+      <span class="count">01 / 08</span>
+    </div>
     <div class="work-cta"><a class="btn btn-g" href="realisations.html">Voir les 20 réalisations
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
-  </div>
-</section>
-
-<!-- Chiffres -->
-<section class="sec" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="stats rv">
-      <div class="stat"><b><i>20+</i></b><span>automatisations et agents IA conçus par l'équipe</span></div>
-      <div class="stat"><b><i>5</i></b><span>prix et distinctions en IA et en innovation</span></div>
-      <div class="stat"><b><i>4</i></b><span>associés : IA, automatisation, logiciel, gestion de projet</span></div>
-      <div class="stat"><b><i>30 j</i></b><span>pour un pilote mesuré, avec un objectif écrit et garanti</span></div>
+    <div class="stats" style="margin-top:120px">
+      <div class="stat rv"><b><span data-count="20">20</span><small>+</small></b><span>automatisations et agents IA conçus par l'équipe</span></div>
+      <div class="stat rv d1"><b><span data-count="5">5</span></b><span>prix et distinctions en IA et en innovation</span></div>
+      <div class="stat rv d2"><b><span data-count="4">4</span></b><span>associés : IA, automatisation, logiciel, gestion de projet</span></div>
+      <div class="stat rv d3"><b><span data-count="30">30</span><small>j</small></b><span>pour un pilote mesuré, avec un objectif écrit et garanti</span></div>
     </div>
   </div>
+  <div style="height:150px"></div>
 </section>
 
 <!-- Méthode -->
-<section class="sec" id="methode">
+<section class="sec marine" id="methode">
   <div class="wrap">
     <div class="sec-head">
       <div>
         <span class="ov rv">Méthode</span>
-        <h2 class="h2 rv d1">On commence petit. <em>On mesure.</em> Puis on étend.</h2>
+        <h2 class="h2 split">On commence petit. On mesure. Puis on <em>étend.</em></h2>
       </div>
       <p class="lead rv d2">Pas de gros projet à l'aveugle. Chaque étape a un prix clair et un résultat attendu, et vous décidez de la suite à chaque étape.</p>
     </div>
-    <div class="method">
-      <div class="mstep rv"><div class="dot">1</div><h3>Diagnostic</h3><span class="when">30 minutes · en visio</span><p>Nous repérons avec vous le processus qui vous coûte le plus de temps ou de clients.</p><div class="price">Offert</div></div>
-      <div class="mstep rv d1"><div class="dot">2</div><h3>Workflow Audit</h3><span class="when">1 semaine</span><p>Cartographie du processus, mesure de départ et plan d'automatisation chiffré.</p><div class="price">Dès 490 €, déduits du pilote</div></div>
-      <div class="mstep rv d2"><div class="dot">3</div><h3>Pilote</h3><span class="when">30 jours</span><p>Un premier flux automatisé en conditions réelles, avec un objectif fixé par écrit.</p><div class="price">Dès 1 500 €</div></div>
-      <div class="mstep rv d3"><div class="dot">4</div><h3>FlowCare</h3><span class="when">Chaque mois</span><p>Surveillance, corrections, améliorations et rapport mensuel. Vous ne gérez rien.</p><div class="price">Dès 250 € / mois</div></div>
+    <div class="method" id="method">
+      <div class="line" aria-hidden="true"><i></i></div>
+      <div class="mstep rv"><div class="num">1</div><h3>Diagnostic</h3><span class="when">30 minutes · en visio</span><p>Nous repérons avec vous le processus qui vous coûte le plus de temps ou de clients.</p><div class="price">Offert</div></div>
+      <div class="mstep rv d1"><div class="num">2</div><h3>Workflow Audit</h3><span class="when">1 semaine</span><p>Cartographie du processus, mesure de départ et plan d'automatisation chiffré.</p><div class="price">Dès 490 €<small>déduits du pilote</small></div></div>
+      <div class="mstep rv d2"><div class="num">3</div><h3>Pilote</h3><span class="when">30 jours</span><p>Un premier flux automatisé en conditions réelles, avec un objectif fixé par écrit.</p><div class="price">Dès 1 500 €</div></div>
+      <div class="mstep rv d3"><div class="num">4</div><h3>FlowCare</h3><span class="when">Chaque mois</span><p>Surveillance, corrections, améliorations et rapport mensuel. Vous ne gérez rien.</p><div class="price">Dès 250 €<small>par mois</small></div></div>
     </div>
     <div class="guarantee rv">
-      <div class="seal"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div></div>
+      <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
       <div><h3>Notre garantie pilote</h3><p>Si l'objectif fixé ensemble n'est pas atteint à la fin des 30 jours, nous continuons sans frais jusqu'à ce qu'il le soit. L'objectif est écrit avant le démarrage, avec une mesure de départ. La garantie porte sur notre travail, pas sur vos ventes : elle est donc tenable.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- Calculateur -->
-<section class="sec soft" id="calculateur">
-  <div class="wrap">
-    <div class="sec-head c">
-      <span class="ov c rv">Calculateur</span>
-      <h2 class="h2 rv d1">Combien vous coûte <em>une tâche répétitive</em> ?</h2>
-      <p class="lead rv d2">Réglez les curseurs selon votre réalité. L'estimation se met à jour instantanément.</p>
-    </div>
-    <div class="calc rv" id="calc">
-      <div class="calc-in">
-        <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
-          <h3 class="h3">Votre situation</h3>
-          <div class="cur" role="group" aria-label="Devise"><button type="button" data-c="EUR" aria-pressed="true">EUR</button><button type="button" data-c="CHF" aria-pressed="false">CHF</button></div>
-        </div>
-        <div class="field"><label for="cTask">Tâche à automatiser</label>
-          <select id="cTask"><option>Réponse et qualification des prospects</option><option>Relances de devis et de factures</option><option>Tri et suivi des candidatures</option><option>Accueil des nouveaux clients</option><option>Saisie de données depuis des documents</option><option>Prise de rendez-vous et rappels</option><option>Autre tâche répétitive</option></select></div>
-        <div class="field"><label for="cPeople">Personnes concernées <output id="oPeople"></output></label><input type="range" id="cPeople" min="1" max="20" value="3"></div>
-        <div class="field"><label for="cHours">Heures par semaine et par personne <output id="oHours"></output></label><input type="range" id="cHours" min="1" max="20" value="6"></div>
-        <div class="field"><label for="cCost">Coût horaire chargé <output id="oCost"></output></label><input type="range" id="cCost" min="15" max="120" value="35"></div>
-        <div class="field"><label for="cAuto">Part automatisable <output id="oAuto"></output></label><input type="range" id="cAuto" min="20" max="80" step="5" value="60"></div>
-      </div>
-      <div class="calc-out" aria-live="polite">
-        <span class="ov">Économie estimée</span>
-        <div class="big-num" id="rMonth"></div>
-        <div class="sub">
-          <div><b id="rYear"></b><span>sur 12 mois</span></div>
-          <div><b id="rHours"></b><span>récupérées par an, soit <span id="rDays"></span> de 7 h</span></div>
-        </div>
-        <p class="fine">Estimation indicative fondée sur vos hypothèses et 46 semaines travaillées par an. Le Workflow Audit la remplace par une mesure réelle.</p>
-        <a class="btn btn-w" href="#contact">Vérifier avec un diagnostic gratuit</a>
-      </div>
     </div>
   </div>
 </section>
@@ -283,72 +284,83 @@
     <div class="sec-head">
       <div>
         <span class="ov rv">L'équipe</span>
-        <h2 class="h2 rv d1">Quatre associés. <em>Une seule</em> exigence.</h2>
+        <h2 class="h2 split">Quatre associés. Une seule <em>exigence.</em></h2>
       </div>
       <p class="lead rv d2">Ingénierie IA, automatisation, développement logiciel et gestion de projet : les compétences d'une agence complète, avec des interlocuteurs qui connaissent votre dossier.</p>
     </div>
     <div class="team">
-      <article class="member rv"><div class="avatar" aria-hidden="true">PK</div><h3>Paul Kombetto</h3><div class="role">IA appliquée &amp; formation</div><p>Ingénieur en systèmes embarqués et IoT, consultant-formateur en IA. Il relie la stratégie au terrain et forme les équipes à l'usage de l'IA.</p><div class="tags"><span>Claude</span><span>Make</span><span>RAG</span><span>Formation</span></div></article>
-      <article class="member rv d1"><div class="avatar" aria-hidden="true">GD</div><h3>Gaspard Dossou</h3><div class="role">Gestion de projet &amp; automatisation</div><p>Chef de projet digital. Il mène les projets de l'idée au lancement et construit les workflows de support client, de prospection et de gestion des e-mails.</p><div class="tags"><span>n8n</span><span>Make</span><span>Product management</span></div></article>
-      <article class="member rv d2"><div class="avatar" aria-hidden="true">GK</div><h3>Georges Somboro Korogone</h3><div class="role">Architecture logicielle &amp; IA</div><p>Développeur full stack et mathématicien appliqué. Applications web, mobiles et de bureau, intégration de modèles de langage, RAG et agents.</p><div class="tags"><span>Next.js</span><span>Flutter</span><span>Supabase</span><span>LLM</span></div></article>
-      <article class="member rv d3"><div class="avatar" aria-hidden="true">SG</div><h3>Sabi Gonnaguian</h3><div class="role">Agents IA &amp; WhatsApp</div><p>Spécialiste n8n et des agents conversationnels sur WhatsApp Business : qualification de prospects, vente, prise de rendez-vous.</p><div class="tags"><span>n8n</span><span>WhatsApp API</span><span>RAG</span></div></article>
+      <article class="member spot rv"><div class="avatar" aria-hidden="true">PK</div><h3>Paul Kombetto</h3><div class="role">IA appliquée &amp; formation</div><p>Ingénieur en systèmes embarqués et IoT, consultant-formateur en IA. Il relie la stratégie au terrain et forme les équipes à l'usage de l'IA.</p><div class="tags"><span>Claude</span><span>Make</span><span>RAG</span><span>Formation</span></div></article>
+      <article class="member spot rv d1"><div class="avatar" aria-hidden="true">GD</div><h3>Gaspard Dossou</h3><div class="role">Gestion de projet &amp; automatisation</div><p>Chef de projet digital. Il mène les projets de l'idée au lancement et construit les workflows de support client, de prospection et de gestion des e-mails.</p><div class="tags"><span>n8n</span><span>Make</span><span>Product management</span></div></article>
+      <article class="member spot rv d2"><div class="avatar" aria-hidden="true">GK</div><h3>Georges Somboro Korogone</h3><div class="role">Architecture logicielle &amp; IA</div><p>Développeur full stack et mathématicien appliqué. Applications web, mobiles et de bureau, intégration de modèles de langage, RAG et agents.</p><div class="tags"><span>Next.js</span><span>Flutter</span><span>Supabase</span><span>LLM</span></div></article>
+      <article class="member spot rv d3"><div class="avatar" aria-hidden="true">SG</div><h3>Sabi Gonnaguian</h3><div class="role">Agents IA &amp; WhatsApp</div><p>Spécialiste n8n et des agents conversationnels sur WhatsApp Business : qualification de prospects, vente, prise de rendez-vous.</p><div class="tags"><span>n8n</span><span>WhatsApp API</span><span>RAG</span></div></article>
     </div>
-    <div class="awards rv">
+  </div>
+  <div class="awards rv" aria-label="Distinctions">
+    <div class="marquee"><div class="marquee-track">
       <div class="award"><b>3<sup>e</sup> prix</b><span>Benin Multimodal AI Hackathon 2024</span></div>
       <div class="award"><b>1<sup>er</sup> prix</b><span>Challenge JIJ 2026 · Bâtisseur 229</span></div>
       <div class="award"><b>Finaliste</b><span>Falling Walls Lab 2025, recherche appliquée</span></div>
       <div class="award"><b>2<sup>e</sup> prix</b><span>Concours de programmation DICDAY 2024</span></div>
       <div class="award"><b>Top 10</b><span>École d'été sur l'IA (EEIA) 2024</span></div>
-    </div>
+      <div class="award" aria-hidden="true"><b>3<sup>e</sup> prix</b><span>Benin Multimodal AI Hackathon 2024</span></div>
+      <div class="award" aria-hidden="true"><b>1<sup>er</sup> prix</b><span>Challenge JIJ 2026 · Bâtisseur 229</span></div>
+      <div class="award" aria-hidden="true"><b>Finaliste</b><span>Falling Walls Lab 2025, recherche appliquée</span></div>
+      <div class="award" aria-hidden="true"><b>2<sup>e</sup> prix</b><span>Concours de programmation DICDAY 2024</span></div>
+      <div class="award" aria-hidden="true"><b>Top 10</b><span>École d'été sur l'IA (EEIA) 2024</span></div>
+    </div></div>
   </div>
 </section>
 
 <!-- Engagements -->
-<section class="sec soft">
+<section class="sec marine">
   <div class="wrap">
-    <div class="sec-head c">
-      <span class="ov c rv">Nos engagements</span>
-      <h2 class="h2 rv d1">La confiance, <em>par écrit.</em></h2>
+    <div class="sec-head">
+      <div>
+        <span class="ov rv">Nos engagements</span>
+        <h2 class="h2 split">La confiance, par <em>écrit.</em></h2>
+      </div>
+      <p class="lead rv d2">Ce que nous signons avec chaque client, avant de toucher à vos outils.</p>
     </div>
     <div class="commit">
-      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/></svg><h3>Données protégées</h3><p>Accès limités au strict nécessaire, hébergement dans l'Union européenne et accord de traitement des données conforme au RGPD.</p></div>
-      <div class="rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a5 5 0 0110 0v4"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg><h3>Vous restez propriétaire</h3><p>Vos workflows, vos comptes et vos données vous appartiennent. Tout est documenté et vous est transmis.</p></div>
-      <div class="rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.3-4 4.4-6 8-6s6.7 2 8 6"/></svg><h3>L'humain garde la main</h3><p>L'IA trie, prépare et rédige. Les remises, devis et décisions sensibles restent validés par votre équipe.</p></div>
-      <div class="rv d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Sur votre fuseau horaire</h3><p>Une équipe francophone, des délais de réponse engagés en heures ouvrées, un interlocuteur stable.</p></div>
+      <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5l7.5 3v6c0 4.6-3.2 8.4-7.5 10-4.3-1.6-7.5-5.4-7.5-10v-6z"/></svg><h3>Données protégées</h3><p>Accès limités au strict nécessaire, hébergement dans l'Union européenne et accord de traitement des données conforme au RGPD.</p></div>
+      <div class="rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11V7a5 5 0 0110 0v4"/><rect x="4" y="11" width="16" height="10" rx="2"/></svg><h3>Vous restez propriétaire</h3><p>Vos workflows, vos comptes et vos données vous appartiennent. Tout est documenté et vous est transmis.</p></div>
+      <div class="rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.3-4 4.4-6 8-6s6.7 2 8 6"/></svg><h3>L'humain garde la main</h3><p>L'IA trie, prépare et rédige. Les remises, devis et décisions sensibles restent validés par votre équipe.</p></div>
+      <div class="rv d3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>Sur votre fuseau horaire</h3><p>Une équipe francophone, des délais de réponse engagés en heures ouvrées, un interlocuteur stable.</p></div>
     </div>
   </div>
 </section>
 
 <!-- FAQ -->
 <section class="sec" id="faq">
-  <div class="wrap">
-    <div class="sec-head c">
-      <span class="ov c rv">Questions fréquentes</span>
-      <h2 class="h2 rv d1">Ce que l'on nous <em>demande</em> souvent.</h2>
+  <div class="wrap faq-grid">
+    <div class="sticky">
+      <span class="ov rv">Questions fréquentes</span>
+      <h2 class="h2 split">Ce que l'on nous demande <em>souvent.</em></h2>
+      <p class="lead rv d2">Une autre question ? Posez-la pendant le diagnostic gratuit, ou écrivez-nous.</p>
     </div>
     <div class="faq rv">
-      <details><summary>Faut-il changer nos outils ?<i aria-hidden="true"></i></summary><p>Non. Nous nous branchons sur ce que vous utilisez déjà : votre CRM, Google Workspace ou Microsoft 365, vos formulaires, Slack, WhatsApp Business. Si un outil manque vraiment, nous le disons dès l'audit.</p></details>
-      <details><summary>Combien de temps avant les premiers résultats ?<i aria-hidden="true"></i></summary><p>Le pilote dure 30 jours, avec un objectif fixé par écrit au départ. Les premiers effets se voient en général dès les premières semaines, par exemple sur le délai de réponse aux prospects.</p></details>
-      <details><summary>Combien cela coûte-t-il ?<i aria-hidden="true"></i></summary><p>Le diagnostic de 30 minutes est offert. Le Workflow Audit commence à 490 €, déduits du pilote si vous continuez. Le pilote de 30 jours commence à 1 500 € et FlowCare à 250 € par mois. Les abonnements aux outils tiers éventuels restent à votre nom et sont annoncés à l'avance.</p></details>
-      <details><summary>L'IA va-t-elle parler à nos clients à notre place ?<i aria-hidden="true"></i></summary><p>Seulement dans le cadre que vous fixez. L'IA accuse réception, qualifie et prépare. Les engagements commerciaux, les devis définitifs et les messages sensibles suivent des règles que vous validez, et un humain peut toujours reprendre la main.</p></details>
-      <details><summary>Et nos données ?<i aria-hidden="true"></i></summary><p>Nous limitons chaque accès au strict nécessaire, gardons les clés hors du code, hébergeons les workflows dans l'Union européenne et signons un accord de traitement des données. Nous vérifions avec vous les conditions de chaque fournisseur d'IA.</p></details>
-      <details><summary>Que se passe-t-il si une automatisation tombe en panne ?<i aria-hidden="true"></i></summary><p>Avec FlowCare, nous surveillons vos workflows et recevons une alerte en cas d'incident. Nous corrigeons dans les délais prévus au contrat et vous en rendons compte dans le rapport mensuel.</p></details>
-      <details><summary>Avec quels pays travaillez-vous ?<i aria-hidden="true"></i></summary><p>Nous accompagnons des PME en Belgique, en Suisse romande, au Luxembourg et en France, à distance, en français et sur votre fuseau horaire.</p></details>
+      <details><summary>Faut-il changer nos outils ?<i aria-hidden="true"></i></summary><div class="ans"><p>Non. Nous nous branchons sur ce que vous utilisez déjà : votre CRM, Google Workspace ou Microsoft 365, vos formulaires, Slack, WhatsApp Business. Si un outil manque vraiment, nous le disons dès l'audit.</p></div></details>
+      <details><summary>Combien de temps avant les premiers résultats ?<i aria-hidden="true"></i></summary><div class="ans"><p>Le pilote dure 30 jours, avec un objectif fixé par écrit au départ. Les premiers effets se voient en général dès les premières semaines, par exemple sur le délai de réponse aux prospects.</p></div></details>
+      <details><summary>Combien cela coûte-t-il ?<i aria-hidden="true"></i></summary><div class="ans"><p>Le diagnostic de 30 minutes est offert. Le Workflow Audit commence à 490 €, déduits du pilote si vous continuez. Le pilote de 30 jours commence à 1 500 € et FlowCare à 250 € par mois. Les abonnements aux outils tiers éventuels restent à votre nom et sont annoncés à l'avance.</p></div></details>
+      <details><summary>L'IA va-t-elle parler à nos clients à notre place ?<i aria-hidden="true"></i></summary><div class="ans"><p>Seulement dans le cadre que vous fixez. L'IA accuse réception, qualifie et prépare. Les engagements commerciaux, les devis définitifs et les messages sensibles suivent des règles que vous validez, et un humain peut toujours reprendre la main.</p></div></details>
+      <details><summary>Et nos données ?<i aria-hidden="true"></i></summary><div class="ans"><p>Nous limitons chaque accès au strict nécessaire, gardons les clés hors du code, hébergeons les workflows dans l'Union européenne et signons un accord de traitement des données. Nous vérifions avec vous les conditions de chaque fournisseur d'IA.</p></div></details>
+      <details><summary>Que se passe-t-il si une automatisation tombe en panne ?<i aria-hidden="true"></i></summary><div class="ans"><p>Avec FlowCare, nous surveillons vos workflows et recevons une alerte en cas d'incident. Nous corrigeons dans les délais prévus au contrat et vous en rendons compte dans le rapport mensuel.</p></div></details>
+      <details><summary>Avec quels pays travaillez-vous ?<i aria-hidden="true"></i></summary><div class="ans"><p>Nous accompagnons des PME en Belgique, en Suisse romande, au Luxembourg et en France, à distance, en français et sur votre fuseau horaire.</p></div></details>
     </div>
   </div>
 </section>
 
 <!-- Contact -->
-<section class="sec soft" id="contact">
+<section class="sec marine" id="contact">
   <div class="wrap contact">
     <div>
       <span class="ov rv">Diagnostic gratuit</span>
-      <h2 class="h2 rv d1" style="margin-top:16px">Parlons du processus qui vous <em>freine.</em></h2>
-      <p class="lead rv d2" style="margin-top:18px">En 30 minutes, nous identifions ensemble ce qui peut être automatisé chez vous et ce que cela peut vous rapporter. Vous repartez avec des pistes concrètes, même si vous ne travaillez pas avec nous.</p>
-      <div class="contact-points rv d3">
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Réponse sous 24 h ouvrées</b><span>Nous vous proposons un créneau rapidement.</span></div></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>contact@kiziwa.com</b><span>Pour toute autre question.</span></div></div>
-        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Belgique · Suisse · Luxembourg · France</b><span>À distance, en français.</span></div></div>
+      <h2 class="h2 split">Parlons du processus qui vous <em>freine.</em></h2>
+      <p class="lead rv d2">En 30 minutes, nous identifions ensemble ce qui peut être automatisé chez vous et ce que cela peut vous rapporter. Vous repartez avec des pistes concrètes, même si vous ne travaillez pas avec nous.</p>
+      <div class="points rv d3">
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Réponse sous 24 h ouvrées</b><span>Nous vous proposons un créneau rapidement.</span></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><div><b>contact@kiziwa.com</b><span>Pour toute autre question.</span></div></div>
+        <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><div><b>Belgique · Suisse · Luxembourg · France</b><span>À distance, en français.</span></div></div>
       </div>
     </div>
     <form class="form rv d1" id="contactForm">
@@ -370,11 +382,12 @@
 </section>
 
 <!-- Appel final -->
-<section class="final" style="padding-top:110px">
+<section class="final" style="padding-top:150px">
   <div class="wrap">
     <div class="final-box rv">
+      <div class="rings" aria-hidden="true"><i></i><i></i><i></i></div>
       <span class="ov c">Make work flow.</span>
-      <h2 class="h2">Moins de tâches répétitives. Plus de <em>temps</em> pour vos clients.</h2>
+      <h2 class="h2">Moins de tâches répétitives. Plus de temps pour vos <em>clients.</em></h2>
       <p>Commencez par un diagnostic gratuit de 30 minutes. Le reste se décide étape par étape.</p>
       <div class="cta-row"><a class="btn btn-w" href="#contact">Réserver mon diagnostic</a><a class="btn btn-g" href="realisations.html">Voir les réalisations</a></div>
     </div>
@@ -383,16 +396,27 @@
 
 </main>
 
-<div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal-bg"></div><div class="modal-card"><button class="modal-close" type="button" aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button><div class="modal-body"></div></div></div>
+<div class="modal" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="modal-bg"></div>
+  <div class="panel">
+    <div class="panel-top"><div class="navc"><span id="mCount"></span>
+      <button class="icon-btn" type="button" data-step="-1" aria-label="Réalisation précédente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+      <button class="icon-btn" type="button" data-step="1" aria-label="Réalisation suivante"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
+      <button class="icon-btn modal-close" type="button" aria-label="Fermer"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"/></svg></button></div>
+    <div class="panel-body"></div>
+    <div class="panel-cta"><span class="by" id="mWho"></span><a class="btn btn-p" href="index.html#contact">Un besoin similaire ? Parlons-en
+      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+  </div>
+</div>
 
 <footer class="foot">
   <div class="wrap">
     <div class="foot-grid">
-      <div><img src="assets/img/logo.webp" alt="Kiziwa" width="220" height="53" loading="lazy"><p>Automatisations et agents IA pour les PME de services. Nous les concevons, les déployons et les faisons tourner.</p></div>
+      <div><img src="assets/img/logo-dark.webp" alt="Kiziwa" width="420" height="121" loading="lazy"><p>Automatisations et agents IA pour les PME de services. Nous les concevons, les déployons et les faisons tourner.</p></div>
       <div><h4>Offres</h4><ul><li><a href="#offres">LeadFlow</a></li><li><a href="#offres">ClientFlow</a></li><li><a href="#offres">AdminFlow</a></li><li><a href="#methode">FlowCare</a></li></ul></div>
-      <div><h4>Agence</h4><ul><li><a href="realisations.html">Réalisations</a></li><li><a href="#methode">Méthode</a></li><li><a href="#equipe">Équipe</a></li><li><a href="#faq">Questions fréquentes</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="#contact">Diagnostic gratuit</a></li><li><a href="mailto:contact@kiziwa.com">contact@kiziwa.com</a></li><li><a href="#calculateur">Calculateur</a></li></ul></div>
+      <div><h4>Agence</h4><ul><li><a href="realisations.html">Réalisations</a></li><li><a href="#metiers">Votre métier</a></li><li><a href="#equipe">Équipe</a></li><li><a href="#faq">Questions fréquentes</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#contact">Diagnostic gratuit</a></li><li><a href="mailto:contact@kiziwa.com">contact@kiziwa.com</a></li></ul></div>
     </div>
+    <div class="foot-big" aria-hidden="true">Make work <em>flow.</em></div>
     <div class="foot-bottom"><span>© <span id="year">2026</span> Kiziwa · société en cours de création</span><span class="sig">MAKE WORK FLOW<i>.</i></span></div>
   </div>
 </footer>
