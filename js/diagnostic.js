@@ -1,5 +1,5 @@
-/* Kiziwa — page Diagnostic : un formulaire court (6 champs), sans serveur.
-   La demande s'ouvre dans la messagerie du visiteur, adressée à contact@kiziwa.com. */
+/* Kiriwi — page Diagnostic : un formulaire court (6 champs), sans serveur.
+   La demande s'ouvre dans la messagerie du visiteur, adressée à contact@kiriwi.com. */
 (function () {
   'use strict';
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -91,7 +91,7 @@
       T.L[5] + T.sep + (d.besoin.value.trim() || T.none)
     ];
     body = T.hello + lines.join('\n') + T.thanks + d.nom.value.trim();
-    location.href = 'mailto:contact@kiziwa.com?subject=' + encodeURIComponent(T.subject + d.entreprise.value.trim()) + '&body=' + encodeURIComponent(body);
+    location.href = 'mailto:contact@kiriwi.com?subject=' + encodeURIComponent(T.subject + d.entreprise.value.trim()) + '&body=' + encodeURIComponent(body);
     form.classList.add('sent');
     var done = $('.dgf-done', form); done.hidden = false;
     $('.dgf-name', done).textContent = d.nom.value.trim().split(' ')[0];

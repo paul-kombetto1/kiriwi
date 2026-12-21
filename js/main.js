@@ -1,4 +1,4 @@
-/* Kiziwa — interactions et animations du site */
+/* Kiriwi — interactions et animations du site */
 (function () {
   'use strict';
   var root = document.documentElement;
@@ -97,7 +97,7 @@
   $$('[data-chain]').forEach(function (b) { b.innerHTML = pipeHTML(b.getAttribute('data-chain').split('|')); });
   arm(document);
 
-  /* ---------- Héros : les flux qui se rejoignent dans le lac ---------- */
+  /* ---------- Héros : les flux qui se rejoignent ---------- */
   var lake = $('#lake');
   if (lake) {
     var NS = 'http://www.w3.org/2000/svg', W = 640, H = 600, CX = 320, CY = 300;
@@ -482,7 +482,7 @@
         swap.innerHTML =
           '<div><span class="ov">' + esc(M[mi2].label) + ' · ' + esc(f.name) + '</span><h3>' + esc(f.title) + '</h3></div>' +
           '<div class="pipe-box">' + pipeHTML(f.chain) + '</div>' +
-          '<div class="ba"><div class="before"><span class="k">' + t('Aujourd’hui', 'Today') + '</span><p>' + esc(f.before) + '</p></div><div class="after"><span class="k">' + t('Avec Kiziwa', 'With Kiziwa') + '</span><p>' + esc(f.after) + '</p></div></div>' +
+          '<div class="ba"><div class="before"><span class="k">' + t('Aujourd’hui', 'Today') + '</span><p>' + esc(f.before) + '</p></div><div class="after"><span class="k">' + t('Avec Kiriwi', 'With Kiriwi') + '</span><p>' + esc(f.after) + '</p></div></div>' +
           '<div class="foot-row"><span class="offer-tag">' + t('Offre', 'Offer') + ' <b>' + esc(f.offer) + '</b></span>' +
           (f.proof && byId(f.proof) ? '<button type="button" class="btn btn-g" data-proof="' + f.proof + '">' + t('Voir un système proche', 'See a similar system') + ' ' + ARROW + '</button>' : '<a class="btn btn-g" href="diagnostic.html">' + t('En parler au diagnostic', 'Discuss it in the assessment') + ' ' + ARROW + '</a>') + '</div>';
         if (!reduce && !SHOT) $$('.pipe', swap).forEach(function (x) { x.classList.add('run'); });
@@ -556,7 +556,7 @@
       var d = new FormData(form);
       var txt = 'Nom : ' + d.get('nom') + '\nEntreprise : ' + (d.get('entreprise') || '—') + '\nE-mail : ' + d.get('email') +
         '\nPays : ' + d.get('pays') + '\nBesoin : ' + d.get('besoin') + '\n\n' + d.get('message');
-      location.href = 'mailto:contact@kiziwa.com?subject=' + encodeURIComponent('Demande de diagnostic — ' + (d.get('entreprise') || d.get('nom'))) + '&body=' + encodeURIComponent(txt);
+      location.href = 'mailto:contact@kiriwi.com?subject=' + encodeURIComponent('Demande de diagnostic — ' + (d.get('entreprise') || d.get('nom'))) + '&body=' + encodeURIComponent(txt);
     });
   }
 

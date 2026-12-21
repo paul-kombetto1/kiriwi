@@ -1,4 +1,4 @@
-/* Systems built by Kiziwa (English version of data.js — keep both files in step).
+/* Systems built by Kiriwi (English version of data.js — keep both files in step).
    Order: most complete first.
    status: prod = in production · real = built · prime = award-winning (extra label)
    metric.kind: actual · estimated · target (always shown, to stay honest) */
@@ -419,7 +419,7 @@ window.KZ_METIERS = [
         proof: 'tri-emails'
       },
       {
-        offer: 'Kiziwa Agents', name: 'An agent on your files',
+        offer: 'Kiriwi Agents', name: 'An agent on your files',
         title: 'Your teams query your files and templates, and nothing leaves.',
         chain: ['Question', 'Your documents', '*Private agent', 'Sourced answer'],
         before: 'Finding a clause, a precedent or a procedure takes half an hour of searching.',
@@ -477,7 +477,7 @@ window.KZ_METIERS = [
         proof: null
       },
       {
-        offer: 'Kiziwa Agents', name: 'An assistant on your protocols',
+        offer: 'Kiriwi Agents', name: 'An assistant on your protocols',
         title: 'Your protocols queried in plain language, on your servers.',
         chain: ['Question', 'Protocols', '*Private agent', 'Sourced answer'],
         before: 'Finding the right protocol or internal procedure means digging through several folders.',

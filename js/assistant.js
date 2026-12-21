@@ -1,4 +1,4 @@
-/* Kiziwa — petit assistant de l'accueil.
+/* Kiriwi — petit assistant de l'accueil.
    Il ne génère rien : il choisit la réponse la plus proche dans une liste écrite par l'équipe,
    et dit franchement quand il ne sait pas. Aucun message n'est envoyé à un serveur. */
 (function () {
@@ -31,7 +31,7 @@
     { k: ['human', 'control', 'validate', 'approval', 'customers', 'talk to my clients', 'replace'], a: 'AI sorts, prepares and drafts. Commitments, quotes and sensitive messages follow rules you approve, and a person can always take over.' },
     { k: ['example', 'examples', 'project', 'projects', 'references', 'case study', 'built', 'portfolio'], a: 'We have built more than 20 systems: sales agents on WhatsApp, internal knowledge assistants, automated support, applicant screening and more.', l: ['See what we have built', 'systemes.html'] },
     { k: ['small', 'size', 'startup', 'sme', 'big', 'large', 'employees', 'team'], a: 'We work with companies of every size. The audit adjusts the scope to your volume, so a small team can start with a single process.' },
-    { k: ['who are you', 'kiziwa', 'agency', 'your company', 'about you'], a: 'Kiziwa is an agency for process automation and custom AI agents. We design, deploy and run the systems, then keep improving them.' }
+    { k: ['who are you', 'kiriwi', 'agency', 'your company', 'about you'], a: 'Kiriwi is an agency for process automation and custom AI agents. We design, deploy and run the systems, then keep improving them.' }
   ] : [
     { k: ['bonjour', 'salut', 'hello', 'bonsoir', 'coucou'], a: 'Bonjour ! Posez-moi une question sur nos offres, nos prix, nos délais ou la façon dont nous traitons vos données.' },
     { k: ['merci', 'parfait', 'super', 'top'], a: 'Avec plaisir. Pour aller plus loin, le diagnostic gratuit dure 30 minutes.', l: ['Réserver un diagnostic', 'diagnostic.html'] },
@@ -50,11 +50,11 @@
     { k: ['humain', 'controle', 'valider', 'validation', 'a ma place', 'clients', 'remplacer'], a: 'L’IA trie, prépare et rédige. Les engagements, les devis et les messages sensibles suivent des règles que vous validez, et un humain peut toujours reprendre la main.' },
     { k: ['exemple', 'exemples', 'projet', 'projets', 'reference', 'references', 'construit', 'portfolio', 'realise'], a: 'Nous avons construit plus de 20 systèmes : agents commerciaux sur WhatsApp, assistants sur les procédures internes, support client automatisé, tri des candidatures, et bien d’autres.', l: ['Voir ce que nous avons construit', 'systemes.html'] },
     { k: ['petite', 'petit', 'taille', 'startup', 'pme', 'tpe', 'grande', 'grand groupe', 'salaries', 'employes', 'equipe'], a: 'Nous travaillons avec des entreprises de toutes tailles. L’audit ajuste le périmètre à vos volumes : une petite équipe peut commencer par un seul processus.' },
-    { k: ['qui etes vous', 'kiziwa', 'agence', 'votre societe', 'votre entreprise'], a: 'Kiziwa est une agence d’automatisation des processus et d’agents IA sur mesure. Nous concevons, déployons et faisons tourner les systèmes, puis nous les améliorons.' }
+    { k: ['qui etes vous', 'kiriwi', 'agence', 'votre societe', 'votre entreprise'], a: 'Kiriwi est une agence d’automatisation des processus et d’agents IA sur mesure. Nous concevons, déployons et faisons tourner les systèmes, puis nous les améliorons.' }
   ];
   var FALLBACK = EN
-    ? ['I do not have a reliable answer to that one. The simplest is to ask it during the free assessment, or to write to us at contact@kiziwa.com.', ['Book a free assessment', 'diagnostic.html']]
-    : ['Je n’ai pas de réponse sûre à cette question. Le plus simple : posez-la pendant le diagnostic gratuit, ou écrivez-nous à contact@kiziwa.com.', ['Réserver un diagnostic', 'diagnostic.html']];
+    ? ['I do not have a reliable answer to that one. The simplest is to ask it during the free assessment, or to write to us at contact@kiriwi.com.', ['Book a free assessment', 'diagnostic.html']]
+    : ['Je n’ai pas de réponse sûre à cette question. Le plus simple : posez-la pendant le diagnostic gratuit, ou écrivez-nous à contact@kiriwi.com.', ['Réserver un diagnostic', 'diagnostic.html']];
 
   var find = function (q) {
     var t = ' ' + norm(q) + ' ', best = null, score = 0;
@@ -86,6 +86,6 @@
     var a = e.target.closest('.ask-link'); if (!a) return;
     var h = a.getAttribute('href'); if (h.charAt(0) === '#') { e.preventDefault(); var t = document.querySelector(h); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
   });
-  bubble(esc(EN ? 'Hello! I answer from Kiziwa’s own information: services, prices, timelines, data. Ask your question or pick one below.' : 'Bonjour ! Je réponds à partir des informations de Kiziwa : offres, prix, délais, données. Posez votre question ou choisissez-en une ci-dessous.'), 'bot');
+  bubble(esc(EN ? 'Hello! I answer from Kiriwi’s own information: services, prices, timelines, data. Ask your question or pick one below.' : 'Bonjour ! Je réponds à partir des informations de Kiriwi : offres, prix, délais, données. Posez votre question ou choisissez-en une ci-dessous.'), 'bot');
   if (/[?&]ask/.test(location.search)) ask(EN ? 'What about our data?' : 'Et nos données ?');
 })();

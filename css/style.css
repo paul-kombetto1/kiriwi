@@ -1,5 +1,5 @@
 /* =========================================================
-   Kiziwa — feuille de style
+   Kiriwi — feuille de style
    Charte : version sombre de référence (site, réseaux, couvertures)
    Fonds : noir profond #090B14 · bleu marine #182338 · gris perle #E3E7EF
    Marque : bleu électrique #165DFF (dominant) · cyan #00D9E8 (détails, sur sombre uniquement) · orange #FFB366 (touche)
@@ -101,7 +101,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .scroll-cue i::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--cyan);animation:drip 2.2s var(--ease) infinite}
 @keyframes drip{to{top:110%}}
 
-/* Le lac (visuel du héros) */
+/* Les flux qui se rejoignent (visuel du héros) */
 .lake{position:relative;width:100%;max-width:640px;justify-self:end}
 .lake svg{width:100%;height:auto;overflow:visible}
 .lake .stream{fill:none;stroke:rgba(227,231,239,.13);stroke-width:1.3}

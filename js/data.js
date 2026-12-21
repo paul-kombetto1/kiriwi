@@ -1,4 +1,4 @@
-/* Systèmes construits par Kiziwa.
+/* Systèmes construits par Kiriwi.
    Ordre : des plus complets aux plus simples.
    status : prod = en production · real = réalisé · prime = primé (mention ajoutée)
    metric.kind : réel · estimé · objectif (toujours affiché, pour rester honnête) */
@@ -419,7 +419,7 @@ window.KZ_METIERS = [
         proof: 'tri-emails'
       },
       {
-        offer: 'Kiziwa Agents', name: 'Un agent sur vos dossiers',
+        offer: 'Kiriwi Agents', name: 'Un agent sur vos dossiers',
         title: 'Vos équipes interrogent vos dossiers et vos modèles, sans que rien ne sorte.',
         chain: ['Question', 'Vos documents', '*Agent privé', 'Réponse sourcée'],
         before: 'Retrouver une clause, un précédent ou une procédure prend une demi-heure de recherche.',
@@ -477,7 +477,7 @@ window.KZ_METIERS = [
         proof: null
       },
       {
-        offer: 'Kiziwa Agents', name: 'Un assistant sur vos protocoles',
+        offer: 'Kiriwi Agents', name: 'Un assistant sur vos protocoles',
         title: 'Vos protocoles interrogés en langage courant, sur vos serveurs.',
         chain: ['Question', 'Protocoles', '*Agent privé', 'Réponse sourcée'],
         before: 'Retrouver le bon protocole ou la bonne procédure interne demande de fouiller plusieurs dossiers.',
