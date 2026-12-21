@@ -14,9 +14,9 @@
 
   /* k : mots-clés (sans accents) · a : réponse · l : lien facultatif [texte, adresse] */
   var KB = EN ? [
-    { k: ['hello', 'hi', 'hey', 'good morning', 'good afternoon'], a: 'Hello! Ask me about our services, prices, timelines or how we handle your data.' },
+    { k: ['hello', 'hi', 'hey', 'good morning', 'good afternoon'], a: 'Hello! Ask me about our services, timelines or how we handle your data.' },
     { k: ['thank', 'thanks', 'great', 'perfect'], a: 'You are welcome. If you want to go further, the free assessment takes 30 minutes.', l: ['Book a free assessment', 'diagnostic.html'] },
-    { k: ['price', 'prices', 'cost', 'costs', 'how much', 'pricing', 'budget', 'expensive', 'pay', 'fee', 'fees', 'quote'], a: 'The 30-minute assessment is free. The audit starts at €490, deducted from what follows if you continue. A 30-day automation pilot starts at €1,500, a custom agent is quoted after the audit, and FlowCare starts at €250 a month.' },
+    { k: ['price', 'prices', 'cost', 'costs', 'how much', 'pricing', 'budget', 'expensive', 'pay', 'fee', 'fees', 'quote'], a: 'The 30-minute assessment is free. The price then depends on your process and the path you choose: you get it in writing at the end of the audit, and nothing starts without your approval.' },
     { k: ['how long', 'timeline', 'fast', 'quick', 'weeks', 'when', 'delay', 'duration'], a: 'The audit takes one week. An automation pilot runs for 30 days with a written goal. A custom agent starts with a prototype tested on your data, then goes live once it has proven itself.' },
     { k: ['data', 'privacy', 'confidential', 'security', 'secure', 'gdpr', 'hosting', 'hosted', 'server', 'servers', 'cloud', 'private'], a: 'Access is limited to what is strictly needed and we sign a data processing agreement. If your data must not leave your company, we build a custom agent hosted on your servers or in the cloud region you choose, with an open model if needed.' },
     { k: ['tool', 'tools', 'crm', 'hubspot', 'google', 'microsoft', 'slack', 'whatsapp', 'change', 'integrate', 'integration', 'n8n', 'make', 'zapier', 'software'], a: 'You keep your tools. We connect what you already use: your CRM, Google Workspace or Microsoft 365, your forms, Slack, WhatsApp Business. If a tool is really missing, we tell you during the audit.' },
@@ -33,9 +33,9 @@
     { k: ['small', 'size', 'startup', 'sme', 'big', 'large', 'employees', 'team'], a: 'We work with companies of every size. The audit adjusts the scope to your volume, so a small team can start with a single process.' },
     { k: ['who are you', 'kiriwi', 'agency', 'your company', 'about you'], a: 'Kiriwi is an agency for process automation and custom AI agents. We design, deploy and run the systems, then keep improving them.' }
   ] : [
-    { k: ['bonjour', 'salut', 'hello', 'bonsoir', 'coucou'], a: 'Bonjour ! Posez-moi une question sur nos offres, nos prix, nos délais ou la façon dont nous traitons vos données.' },
+    { k: ['bonjour', 'salut', 'hello', 'bonsoir', 'coucou'], a: 'Bonjour ! Posez-moi une question sur nos offres, nos délais ou la façon dont nous traitons vos données.' },
     { k: ['merci', 'parfait', 'super', 'top'], a: 'Avec plaisir. Pour aller plus loin, le diagnostic gratuit dure 30 minutes.', l: ['Réserver un diagnostic', 'diagnostic.html'] },
-    { k: ['prix', 'tarif', 'tarifs', 'cout', 'couts', 'combien', 'budget', 'cher', 'payer', 'devis', 'facture'], a: 'Le diagnostic de 30 minutes est offert. L’audit commence à 490 €, déduits de la suite si vous continuez. Un pilote d’automatisation de 30 jours commence à 1 500 €, un agent sur mesure fait l’objet d’un devis après l’audit, et FlowCare commence à 250 € par mois.' },
+    { k: ['prix', 'tarif', 'tarifs', 'cout', 'couts', 'combien', 'budget', 'cher', 'payer', 'devis', 'facture'], a: 'Le diagnostic de 30 minutes est offert. Le prix dépend ensuite de votre processus et de la voie choisie : il vous est donné par écrit à la fin de l’audit, et rien ne démarre sans votre accord.' },
     { k: ['delai', 'delais', 'combien de temps', 'temps', 'rapide', 'semaines', 'quand', 'duree'], a: 'L’audit dure une semaine. Un pilote d’automatisation dure 30 jours, avec un objectif écrit. Un agent sur mesure commence par un prototype testé sur vos données, puis il est déployé une fois qu’il a fait ses preuves.' },
     { k: ['donnee', 'donnees', 'confidentialite', 'confidentiel', 'securite', 'rgpd', 'hebergement', 'heberge', 'serveur', 'serveurs', 'cloud', 'prive'], a: 'Nous limitons chaque accès au strict nécessaire et signons un accord de traitement des données. Si vos données ne doivent pas sortir de chez vous, nous construisons un agent sur mesure hébergé sur vos serveurs ou dans la région cloud de votre choix, avec un modèle ouvert si nécessaire.' },
     { k: ['outil', 'outils', 'crm', 'hubspot', 'google', 'microsoft', 'slack', 'whatsapp', 'changer', 'integrer', 'integration', 'n8n', 'make', 'zapier', 'logiciel'], a: 'Vous gardez vos outils. Nous nous branchons sur ce que vous utilisez déjà : votre CRM, Google Workspace ou Microsoft 365, vos formulaires, Slack, WhatsApp Business. Si un outil manque vraiment, nous le disons dès l’audit.' },
@@ -86,6 +86,6 @@
     var a = e.target.closest('.ask-link'); if (!a) return;
     var h = a.getAttribute('href'); if (h.charAt(0) === '#') { e.preventDefault(); var t = document.querySelector(h); if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); }
   });
-  bubble(esc(EN ? 'Hello! I answer from Kiriwi’s own information: services, prices, timelines, data. Ask your question or pick one below.' : 'Bonjour ! Je réponds à partir des informations de Kiriwi : offres, prix, délais, données. Posez votre question ou choisissez-en une ci-dessous.'), 'bot');
+  bubble(esc(EN ? 'Hello! I answer from Kiriwi’s own information: services, timelines, data. Ask your question or pick one below.' : 'Bonjour ! Je réponds à partir des informations de Kiriwi : offres, délais, données. Posez votre question ou choisissez-en une ci-dessous.'), 'bot');
   if (/[?&]ask/.test(location.search)) ask(EN ? 'What about our data?' : 'Et nos données ?');
 })();
